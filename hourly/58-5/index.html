@@ -1,35 +1,45 @@
 <!DOCTYPE html><html lang="en-NZ"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>$58.50 an Hour After Tax NZ 2026-27 | Weekly Take Home Pay</title><meta name="description" content="Earning $58.50 an hour for 40 hours a week in NZ you take home $1,640 a week after PAYE, ACC and KiwiSaver (2026-27)."><link rel="canonical" href="https://xlen979-uoa.github.io/nz-pay-calculator/hourly/58-5/"><style>
-:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2430;--muted:#5b6677;--line:#e3e6eb;--accent:#0b6e4f;--accent-soft:#e6f2ee}
-@media (prefers-color-scheme:dark){:root{--bg:#12161c;--card:#1a2029;--ink:#e8ecf1;--muted:#9aa5b4;--line:#2a323d;--accent:#3fbf8f;--accent-soft:#1d3a30}}
+<title>$58.50 an Hour After Tax NZ 2026-27 | Weekly Take Home Pay</title><meta name="description" content="Earning $58.50 an hour for 40 hours a week in NZ you take home $1,640 a week after PAYE, ACC and KiwiSaver (2026-27)."><link rel="canonical" href="https://xlen979-uoa.github.io/nz-pay-calculator/hourly/58-5/"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet"><style>
+:root{--paper:#f3efe6;--sheet:#fffdf8;--ink:#1c2b3a;--soft:#5d6873;--rule:#d9d2c3;--red:#a8321f;--green:#2f5d46}
 *{box-sizing:border-box}
-body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
-main{max-width:860px;margin:0 auto;padding:24px 16px 64px}
-h1{font-size:1.7rem;margin:.2em 0}
-h2{font-size:1.2rem;margin-top:2em}
-p.lead{color:var(--muted);margin-top:0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin-top:16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
-label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:4px}
-input,select{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:1rem}
-.check{display:flex;gap:8px;align-items:center;font-size:.95rem;color:var(--ink)}
-.check input{width:auto}
-.big{font-size:2.1rem;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right}
-th:first-child,td:first-child{text-align:left}
-thead th{font-size:.8rem;color:var(--muted);font-weight:600}
-tr.total td{font-weight:700;border-bottom:none}
-.note{font-size:.85rem;color:var(--muted)}
-.cta{background:var(--accent-soft);border-color:transparent}
-footer{margin-top:40px;font-size:.8rem;color:var(--muted)}
-a{color:var(--accent)}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 "IBM Plex Sans",system-ui,sans-serif}
+a{color:var(--red);text-underline-offset:3px}
+.top{max-width:980px;margin:0 auto;padding:22px 20px 0;display:flex;justify-content:space-between;align-items:baseline;font-size:.9rem}
+.mark{font:700 1.15rem "Fraunces",Georgia,serif;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.mark span{color:var(--red)}
+main{max-width:980px;margin:0 auto;padding:10px 20px 70px}
+h1{font:700 clamp(1.9rem,4.5vw,2.9rem)/1.1 "Fraunces",Georgia,serif;letter-spacing:-.02em;margin:.6em 0 .3em;max-width:16em}
+h2{font:600 1.45rem/1.2 "Fraunces",Georgia,serif;margin:2.2em 0 .5em}
+.lead{color:var(--soft);max-width:38em;margin:0}
+.note{font-size:.85rem;color:var(--soft)}
+.tool{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px;margin-top:30px;align-items:start}
+@media (max-width:760px){.tool{grid-template-columns:1fr}}
+.inputs label{display:block;font-size:.8rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--soft);margin:18px 0 6px}
+.inputs input[type=number],.inputs select{width:100%;padding:11px 12px;border:1.5px solid var(--ink);border-radius:3px;background:var(--sheet);color:var(--ink);font:500 1.05rem "IBM Plex Mono",monospace}
+.inputs input:focus,.inputs select:focus{outline:3px solid #e9b8a9;outline-offset:1px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tick{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:.95rem;cursor:pointer}
+.tick input{width:18px;height:18px;accent-color:var(--red)}
+.card{background:var(--sheet);border:1px solid var(--rule);padding:24px 24px 20px;box-shadow:0 1px 0 var(--rule),0 12px 30px -18px rgba(28,43,58,.35);position:relative}
+.slip::after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:9px;background:radial-gradient(circle at 6px 0,transparent 5px,var(--sheet) 5.5px) 0 0/12px 9px repeat-x}
+.slip-head{display:flex;justify-content:space-between;font:600 .72rem "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);border-bottom:1.5px dashed var(--rule);padding-bottom:10px}
+.big{font:600 clamp(1.9rem,5vw,2.6rem) "IBM Plex Mono",monospace;color:var(--green);margin:14px 0 2px;letter-spacing:-.02em}
+table{width:100%;border-collapse:collapse;font:400 .92rem "IBM Plex Mono",monospace;margin-top:14px}
+th,td{padding:7px 4px;text-align:right;border-bottom:1px dotted var(--rule)}
+th:first-child,td:first-child{text-align:left;font-family:"IBM Plex Sans",sans-serif}
+thead th{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);font-weight:600}
+tr.total td{font-weight:600;border-top:1.5px solid var(--ink);border-bottom:none;padding-top:10px}
+.cta{margin-top:34px;border-left:4px solid var(--red);background:var(--sheet);box-shadow:none}
+.prose{max-width:40em}
+.prose p{margin:.7em 0}
+footer{max-width:980px;margin:0 auto;padding:24px 20px 50px;border-top:1px solid var(--rule);font-size:.82rem;color:var(--soft)}
+ul{padding-left:1.1em}
 </style></head>
-<body><main><p class="note"><a href="https://xlen979-uoa.github.io/nz-pay-calculator/">NZ Pay Calculator</a> › <a href="https://xlen979-uoa.github.io/nz-pay-calculator/salaries/">All salaries</a></p>
+<body><header class="top"><a class="mark" href="https://xlen979-uoa.github.io/nz-pay-calculator/">Payslip<span>Lab</span></a><a href="https://xlen979-uoa.github.io/nz-pay-calculator/salaries/">Salary tables</a></header><main>
 <h1>$58.50 an hour after tax in NZ</h1><p class="lead">At $58.50 an hour and 40 hours a week ($121,680 a year), you take home about <strong>$1,640</strong> a week or $85,260 a year.</p>
-<section class="card"><div class="note">Take-home pay (2026-27, KiwiSaver 3.5%, no student loan)</div>
+<section class="card slip" style="margin-top:26px"><div class="slip-head"><span>Payslip estimate</span><span>KiwiSaver 3.5% · no student loan</span></div>
 <div class="big">$1,640 / week · $85,260 / year</div><table><thead><tr><th></th><th>Year</th><th>Month</th><th>Fortnight</th><th>Week</th></tr></thead><tbody><tr><td>Gross pay</td><td>$121,680</td><td>$10,140</td><td>$4,680</td><td>$2,340</td></tr><tr><td>PAYE tax</td><td>$-30,032</td><td>$-2,503</td><td>$-1,155</td><td>$-578</td></tr><tr><td>ACC earners' levy (1.75%)</td><td>$-2,129</td><td>$-177</td><td>$-82</td><td>$-41</td></tr><tr><td>KiwiSaver (3.5%)</td><td>$-4,259</td><td>$-355</td><td>$-164</td><td>$-82</td></tr><tr class=total><td>Take-home pay</td><td>$85,260</td><td>$7,105</td><td>$3,279</td><td>$1,640</td></tr></tbody></table>
 <p class="note">Effective tax rate 24.7%. With a student loan, take-home is $73,554 a year ($1,414 a week).</p></section>
-<section class="card cta"><strong>Different KiwiSaver rate, student loan or hours?</strong> <a href="https://xlen979-uoa.github.io/nz-pay-calculator/">Use the full calculator</a>.</section>
+<section class="card cta"><strong>Different KiwiSaver rate, a student loan, or other hours?</strong> <a href="https://xlen979-uoa.github.io/nz-pay-calculator/">Put your own numbers into the calculator</a>.</section>
 <h2>Nearby amounts</h2><p><a href="https://xlen979-uoa.github.io/nz-pay-calculator/hourly/56-5/">$56.50/hr</a> · <a href="https://xlen979-uoa.github.io/nz-pay-calculator/hourly/57/">$57.00/hr</a> · <a href="https://xlen979-uoa.github.io/nz-pay-calculator/hourly/57-5/">$57.50/hr</a> · <a href="https://xlen979-uoa.github.io/nz-pay-calculator/hourly/58/">$58.00/hr</a> · <a href="https://xlen979-uoa.github.io/nz-pay-calculator/hourly/59/">$59.00/hr</a> · <a href="https://xlen979-uoa.github.io/nz-pay-calculator/hourly/59-5/">$59.50/hr</a> · <a href="https://xlen979-uoa.github.io/nz-pay-calculator/hourly/60/">$60.00/hr</a></p>
-<footer><p>Estimates for a single main job (tax code M), tax year 1 April 2026 – 31 March 2027. Not tax advice; check with <a href="https://www.ird.govt.nz/">IRD</a>.</p></footer></main></body></html>
+</main><footer>Payslip Lab is independent and not affiliated with Inland Revenue. Estimates for one main job (tax code M), tax year 1 April 2026 to 31 March 2027. Not tax advice; check <a href="https://www.ird.govt.nz/">ird.govt.nz</a>.</footer></body></html>

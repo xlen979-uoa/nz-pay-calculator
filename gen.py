@@ -39,21 +39,24 @@ def table(rows):
 
 
 CSS = (ROOT / "index.html").read_text(encoding="utf-8").split("<style>")[1].split("</style>")[0]
+FONTS = '<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">'
+HEADER = f'<header class="top"><a class="mark" href="{BASE}">Payslip<span>Lab</span></a><a href="{BASE}salaries/">Salary tables</a></header>'
+FOOT = '<footer>Payslip Lab is independent and not affiliated with Inland Revenue. Estimates for one main job (tax code M), tax year 1 April 2026 to 31 March 2027. Not tax advice; check <a href="https://www.ird.govt.nz/">ird.govt.nz</a>.</footer>'
 
 
 def page(path, title, desc, h1, lead, gross, nav):
     net = breakdown(gross)[-1][1]
     net_sl = breakdown(gross, True)[-1][1]
     html = f"""<!DOCTYPE html><html lang="en-NZ"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{BASE}{path}"><style>{CSS}</style></head>
-<body><main><p class="note"><a href="{BASE}">NZ Pay Calculator</a> › <a href="{BASE}salaries/">All salaries</a></p>
+<title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{BASE}{path}">{FONTS}<style>{CSS}</style></head>
+<body>{HEADER}<main>
 <h1>{h1}</h1><p class="lead">{lead}</p>
-<section class="card"><div class="note">Take-home pay (2026-27, KiwiSaver 3.5%, no student loan)</div>
+<section class="card slip" style="margin-top:26px"><div class="slip-head"><span>Payslip estimate</span><span>KiwiSaver 3.5% · no student loan</span></div>
 <div class="big">{m(net / 52)} / week · {m(net)} / year</div>{table(breakdown(gross))}
 <p class="note">Effective tax rate {tax(gross) / gross * 100:.1f}%. With a student loan, take-home is {m(net_sl)} a year ({m(net_sl / 52)} a week).</p></section>
-<section class="card cta"><strong>Different KiwiSaver rate, student loan or hours?</strong> <a href="{BASE}">Use the full calculator</a>.</section>
+<section class="card cta"><strong>Different KiwiSaver rate, a student loan, or other hours?</strong> <a href="{BASE}">Put your own numbers into the calculator</a>.</section>
 <h2>Nearby amounts</h2><p>{nav}</p>
-<footer><p>Estimates for a single main job (tax code M), tax year 1 April 2026 – 31 March 2027. Not tax advice; check with <a href="https://www.ird.govt.nz/">IRD</a>.</p></footer></main></body></html>"""
+</main>{FOOT}</body></html>"""
     out = ROOT / path / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(html, encoding="utf-8")
@@ -90,9 +93,9 @@ hl = "".join(f'<li><a href="{BASE}hourly/{f"{h:g}".replace(".", "-")}/">${h:.2f}
 (ROOT / "salaries").mkdir(exist_ok=True)
 (ROOT / "salaries/index.html").write_text(f"""<!DOCTYPE html><html lang="en-NZ"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NZ Salary After Tax Table 2026-27 | Every Salary & Hourly Rate</title><meta name="description" content="Take-home pay for every NZ salary from $20,000 to $300,000 and hourly rates from $23.50 to $60, 2026-27 tax year.">
-<link rel="canonical" href="{BASE}salaries/"><style>{CSS} ul{{columns:3 180px}}</style></head><body><main>
-<p class="note"><a href="{BASE}">NZ Pay Calculator</a></p><h1>NZ salary after tax, 2026-27</h1>
-<h2>Annual salaries</h2><ul>{links}</ul><h2>Hourly rates (40 hrs/week)</h2><ul>{hl}</ul></main></body></html>""", encoding="utf-8")
+<link rel="canonical" href="{BASE}salaries/"><style>{CSS} ul{{columns:3 180px}}</style>{FONTS}</head><body>{HEADER}<main>
+<h1>Take-home pay for every NZ salary, 2026-27</h1>
+<h2>Annual salaries</h2><ul>{links}</ul><h2>Hourly rates (40 hours a week)</h2><ul>{hl}</ul></main>{FOOT}</body></html>""", encoding="utf-8")
 urls.append("salaries/")
 
 today = dt.date.today().isoformat()

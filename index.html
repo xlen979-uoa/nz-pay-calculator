@@ -3,90 +3,103 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NZ Take Home Pay Calculator 2026-27 | PAYE, KiwiSaver, ACC & Student Loan</title>
-<meta name="description" content="Free New Zealand take-home pay calculator for the 2026-27 tax year. Work out PAYE income tax, ACC earners' levy (1.75%), KiwiSaver (3.5% default) and student loan deductions from your salary or hourly wage.">
+<title>NZ Take Home Pay Calculator 2026-27 | Payslip Lab</title>
+<meta name="description" content="Work out your take-home pay in New Zealand for 2026-27. PAYE, ACC levy, KiwiSaver and student loan, by year, month, fortnight and week.">
 <link rel="canonical" href="https://xlen979-uoa.github.io/nz-pay-calculator/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"NZ Take Home Pay Calculator 2026-27","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"NZD"}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"Payslip Lab NZ Take Home Pay Calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"NZD"}}
 </script>
 <style>
-:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2430;--muted:#5b6677;--line:#e3e6eb;--accent:#0b6e4f;--accent-soft:#e6f2ee}
-@media (prefers-color-scheme:dark){:root{--bg:#12161c;--card:#1a2029;--ink:#e8ecf1;--muted:#9aa5b4;--line:#2a323d;--accent:#3fbf8f;--accent-soft:#1d3a30}}
+:root{--paper:#f3efe6;--sheet:#fffdf8;--ink:#1c2b3a;--soft:#5d6873;--rule:#d9d2c3;--red:#a8321f;--green:#2f5d46}
 *{box-sizing:border-box}
-body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
-main{max-width:860px;margin:0 auto;padding:24px 16px 64px}
-h1{font-size:1.7rem;margin:.2em 0}
-h2{font-size:1.2rem;margin-top:2em}
-p.lead{color:var(--muted);margin-top:0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin-top:16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
-label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:4px}
-input,select{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:1rem}
-.check{display:flex;gap:8px;align-items:center;font-size:.95rem;color:var(--ink)}
-.check input{width:auto}
-.big{font-size:2.1rem;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right}
-th:first-child,td:first-child{text-align:left}
-thead th{font-size:.8rem;color:var(--muted);font-weight:600}
-tr.total td{font-weight:700;border-bottom:none}
-.note{font-size:.85rem;color:var(--muted)}
-.cta{background:var(--accent-soft);border-color:transparent}
-footer{margin-top:40px;font-size:.8rem;color:var(--muted)}
-a{color:var(--accent)}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 "IBM Plex Sans",system-ui,sans-serif}
+a{color:var(--red);text-underline-offset:3px}
+.top{max-width:980px;margin:0 auto;padding:22px 20px 0;display:flex;justify-content:space-between;align-items:baseline;font-size:.9rem}
+.mark{font:700 1.15rem "Fraunces",Georgia,serif;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.mark span{color:var(--red)}
+main{max-width:980px;margin:0 auto;padding:10px 20px 70px}
+h1{font:700 clamp(1.9rem,4.5vw,2.9rem)/1.1 "Fraunces",Georgia,serif;letter-spacing:-.02em;margin:.6em 0 .3em;max-width:16em}
+h2{font:600 1.45rem/1.2 "Fraunces",Georgia,serif;margin:2.2em 0 .5em}
+.lead{color:var(--soft);max-width:38em;margin:0}
+.note{font-size:.85rem;color:var(--soft)}
+.tool{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px;margin-top:30px;align-items:start}
+@media (max-width:760px){.tool{grid-template-columns:1fr}}
+.inputs label{display:block;font-size:.8rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--soft);margin:18px 0 6px}
+.inputs input[type=number],.inputs select{width:100%;padding:11px 12px;border:1.5px solid var(--ink);border-radius:3px;background:var(--sheet);color:var(--ink);font:500 1.05rem "IBM Plex Mono",monospace}
+.inputs input:focus,.inputs select:focus{outline:3px solid #e9b8a9;outline-offset:1px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tick{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:.95rem;cursor:pointer}
+.tick input{width:18px;height:18px;accent-color:var(--red)}
+.card{background:var(--sheet);border:1px solid var(--rule);padding:24px 24px 20px;box-shadow:0 1px 0 var(--rule),0 12px 30px -18px rgba(28,43,58,.35);position:relative}
+.slip::after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:9px;background:radial-gradient(circle at 6px 0,transparent 5px,var(--sheet) 5.5px) 0 0/12px 9px repeat-x}
+.slip-head{display:flex;justify-content:space-between;font:600 .72rem "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);border-bottom:1.5px dashed var(--rule);padding-bottom:10px}
+.big{font:600 clamp(1.9rem,5vw,2.6rem) "IBM Plex Mono",monospace;color:var(--green);margin:14px 0 2px;letter-spacing:-.02em}
+table{width:100%;border-collapse:collapse;font:400 .92rem "IBM Plex Mono",monospace;margin-top:14px}
+th,td{padding:7px 4px;text-align:right;border-bottom:1px dotted var(--rule)}
+th:first-child,td:first-child{text-align:left;font-family:"IBM Plex Sans",sans-serif}
+thead th{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);font-weight:600}
+tr.total td{font-weight:600;border-top:1.5px solid var(--ink);border-bottom:none;padding-top:10px}
+.cta{margin-top:34px;border-left:4px solid var(--red);background:var(--sheet);box-shadow:none}
+.prose{max-width:40em}
+.prose p{margin:.7em 0}
+footer{max-width:980px;margin:0 auto;padding:24px 20px 50px;border-top:1px solid var(--rule);font-size:.82rem;color:var(--soft)}
+ul{padding-left:1.1em}
 </style>
 </head>
 <body>
+<header class="top"><a class="mark" href="https://xlen979-uoa.github.io/nz-pay-calculator/">Payslip<span>Lab</span></a><a href="https://xlen979-uoa.github.io/nz-pay-calculator/salaries/">Salary tables</a></header>
 <main>
-<h1>NZ Take Home Pay Calculator 2026-27</h1>
-<p class="lead">Work out your pay after PAYE tax, ACC earners' levy, KiwiSaver and student loan. Updated for the tax year 1 April 2026 – 31 March 2027.</p>
+<h1>What you'll actually take home in 2026-27</h1>
+<p class="lead">Put in your pay and we'll show what's left after PAYE, ACC, KiwiSaver and your student loan, by week, fortnight, month and year.</p>
 
-<section class="card" aria-label="Your pay">
-  <div class="grid">
-    <div><label for="amount">Pay amount ($)</label><input id="amount" type="number" inputmode="decimal" min="0" value="65000"></div>
-    <div><label for="period">Per</label>
-      <select id="period"><option value="1">Year</option><option value="12">Month</option><option value="26">Fortnight</option><option value="52">Week</option><option value="hour">Hour</option></select></div>
-    <div id="hoursBox" hidden><label for="hours">Hours per week</label><input id="hours" type="number" min="0" value="40"></div>
-    <div><label for="ks">KiwiSaver</label>
-      <select id="ks"><option value="0">Not a member</option><option value="0.03">3% (temporary reduction)</option><option value="0.035" selected>3.5% (default)</option><option value="0.04">4%</option><option value="0.06">6%</option><option value="0.08">8%</option><option value="0.10">10%</option></select></div>
-  </div>
-  <div class="grid" style="margin-top:14px">
-    <label class="check"><input id="sl" type="checkbox"> I have a student loan</label>
-    <label class="check"><input id="ietc" type="checkbox" checked> Claim IETC (independent earner tax credit)</label>
-  </div>
+<div class="tool">
+  <section class="inputs" aria-label="Your pay">
+    <div class="row2">
+      <div><label for="amount">Your pay ($)</label><input id="amount" type="number" inputmode="decimal" min="0" value="65000"></div>
+      <div><label for="period">Per</label>
+        <select id="period"><option value="1">Year</option><option value="12">Month</option><option value="26">Fortnight</option><option value="52">Week</option><option value="hour">Hour</option></select></div>
+    </div>
+    <div id="hoursBox" hidden><label for="hours">Hours a week</label><input id="hours" type="number" min="0" value="40"></div>
+    <label for="ks">KiwiSaver</label>
+    <select id="ks"><option value="0">Not in KiwiSaver</option><option value="0.03">3% (temporary reduction)</option><option value="0.035" selected>3.5% (default rate)</option><option value="0.04">4%</option><option value="0.06">6%</option><option value="0.08">8%</option><option value="0.10">10%</option></select>
+    <label class="tick"><input id="sl" type="checkbox"> I'm paying off a student loan</label>
+    <label class="tick"><input id="ietc" type="checkbox" checked> Include the IETC tax credit if I qualify</label>
+  </section>
+
+  <section class="card slip" aria-live="polite">
+    <div class="slip-head"><span>Payslip estimate</span><span>Tax year 26/27</span></div>
+    <div class="big" id="headline">–</div>
+    <div class="note" id="sub"></div>
+    <table>
+      <thead><tr><th></th><th>Year</th><th>Month</th><th>Fortnight</th><th>Week</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="note" id="extra"></p>
+  </section>
+</div>
+
+<section class="card cta" id="planner">
+  <strong>Turn this into a budget.</strong> Your employer also puts about <span id="emp">–</span> a year into your KiwiSaver. If you want to plan where the rest goes, the Payslip Lab budget spreadsheet works out your pay the same way and splits it into bills, savings and spending.
 </section>
 
-<section class="card" aria-live="polite">
-  <div class="note">Take-home pay</div>
-  <div class="big" id="headline">–</div>
-  <table>
-    <thead><tr><th></th><th>Year</th><th>Month</th><th>Fortnight</th><th>Week</th></tr></thead>
-    <tbody id="rows"></tbody>
-  </table>
-  <p class="note" id="extra"></p>
-</section>
+<div class="prose">
+<p><a href="https://xlen979-uoa.github.io/nz-pay-calculator/salaries/">Look up take-home pay for any salary or hourly rate</a></p>
 
-<section class="card cta">
-  <strong>Planning a budget?</strong> Your employer also pays <span id="emp">–</span>/year into your KiwiSaver (before ESCT). Use your take-home figure above to plan a weekly budget, and check your KiwiSaver fund type on <a href="https://sorted.org.nz/tools/kiwisaver-fund-finder/" rel="noopener">Sorted</a>.
-</section>
+<h2>How the numbers are worked out</h2>
+<p><strong>Income tax.</strong> Each slice of your income is taxed at its own rate: 10.5% up to $15,600, 17.5% up to $53,500, 30% up to $78,100, 33% up to $180,000 and 39% on anything above that.</p>
+<p><strong>ACC earners' levy.</strong> 1.75% of your earnings, stopping at $156,641. Nobody pays more than $2,741.22 a year.</p>
+<p><strong>KiwiSaver.</strong> The default rate went from 3% to 3.5% on 1 April 2026 and moves to 4% in April 2028. You can drop back to 3% for up to a year if you ask IRD. Your employer adds at least 3.5%, less employer contribution tax (ESCT).</p>
+<p><strong>Student loan.</strong> 12 cents of every dollar you earn above $24,128 a year.</p>
+<p><strong>IETC.</strong> Up to $520 a year off your tax if you earn between $24,000 and $70,000 and don't get Working for Families, a main benefit, NZ Super or a student allowance. It shrinks by 13 cents for each dollar over $66,000.</p>
 
-<h2>How NZ take-home pay is calculated (2026-27)</h2>
-<p><strong>PAYE income tax</strong> is charged in bands: 10.5% on income up to $15,600; 17.5% from $15,601 to $53,500; 30% from $53,501 to $78,100; 33% from $78,101 to $180,000; and 39% above $180,000.</p>
-<p><strong>ACC earners' levy</strong> is 1.75% (including GST) of your earnings, up to a maximum of $156,641, so the most anyone pays is $2,741.22 a year.</p>
-<p><strong>KiwiSaver</strong>: the default employee rate rose from 3% to 3.5% on 1 April 2026 and will rise to 4% on 1 April 2028. You can apply for a temporary reduction to 3%. Your employer contributes at least the same rate, minus employer superannuation contribution tax (ESCT).</p>
-<p><strong>Student loan</strong> repayments are 12% of every dollar you earn over the annual threshold of $24,128.</p>
-<p><strong>IETC</strong> gives up to $520 a year ($10 a week) if you earn between $24,000 and $70,000 and don't get Working for Families, a main benefit, NZ Super or a student allowance. It reduces by 13 cents for each dollar over $66,000.</p>
-
-<p><a href="salaries/">See take-home pay for every salary and hourly rate →</a></p>
-
-<h2>FAQ</h2>
-<p><strong>Is this exactly what my payslip will show?</strong> It's an annualised estimate. PAYE on each payslip is calculated per pay period, so individual payslips can differ by a few dollars, which is squared up at the end of the tax year.</p>
-<p><strong>Does this work for secondary jobs?</strong> No. Secondary employment uses flat secondary tax codes. This calculator assumes a single main job (tax code M or M SL).</p>
-
-<footer>
-  <p>Estimates only, not tax or financial advice. Rates from Inland Revenue and ACC for 2026-27. Always check with <a href="https://www.ird.govt.nz/" rel="noopener">IRD</a> for your own situation.</p>
-</footer>
+<h2>Good to know</h2>
+<p><strong>Will my payslip match exactly?</strong> Close, but not always to the dollar. Payroll works out PAYE one pay at a time, and any small difference gets sorted out at the end of the tax year.</p>
+<p><strong>What about a second job?</strong> Second jobs use flat secondary tax codes, so this calculator won't be right for them. It assumes one main job on tax code M (or M SL with a student loan).</p>
+</div>
 </main>
+<footer>Payslip Lab is an independent tool and is not affiliated with Inland Revenue. Figures are estimates, not tax advice. Rates from IRD and ACC for the 2026-27 tax year. Check your own situation at <a href="https://www.ird.govt.nz/" rel="noopener">ird.govt.nz</a>.</footer>
 <script>
 const BANDS=[[15600,.105],[53500,.175],[78100,.30],[180000,.33],[Infinity,.39]];
 const ACC_RATE=.0175, ACC_MAX=156641, SL_RATE=.12, SL_THRESH=24128;
@@ -100,18 +113,19 @@ function calc(){
   $("hoursBox").hidden=p!=="hour";
   const gross=p==="hour"?amt*(+$("hours").value||0)*52:amt*+p;
   const ks=+$("ks").value;
-  const items=[["Gross pay",gross],["PAYE tax",-tax(gross)]];
+  const items=[["Gross pay",gross],["PAYE income tax",-tax(gross)]];
   if($("ietc").checked&&ietc(gross)>0)items.push(["IETC credit",ietc(gross)]);
   items.push(["ACC earners' levy",-Math.min(gross,ACC_MAX)*ACC_RATE]);
-  if(ks)items.push(["KiwiSaver ("+(ks*100)+"%)",-gross*ks]);
+  if(ks)items.push(["KiwiSaver "+(ks*100)+"%",-gross*ks]);
   if($("sl").checked)items.push(["Student loan",-Math.max(0,gross-SL_THRESH)*SL_RATE]);
   const net=items.reduce((s,[,v])=>s+v,0);
   items.push(["Take-home pay",net]);
   $("rows").innerHTML=items.map(([k,v],i)=>`<tr${i===items.length-1?' class="total"':''}><td>${k}</td>${[1,12,26,52].map(d=>`<td>${nzd(v/d)}</td>`).join("")}</tr>`).join("");
-  $("headline").textContent=gross?`${nzd(net/52)} / week · ${nzd(net)} / year`:"–";
+  $("headline").textContent=gross?`${nzd(net/52)} a week`:"–";
+  $("sub").textContent=gross?`${nzd(net/26)} a fortnight · ${nzd(net)} a year`:"";
   const empGross=gross*(ks===.03?.03:.035);
-  $("emp").textContent=ks?nzd(empGross*(1-esctRate(gross+empGross))):"$0 (join KiwiSaver to get it)";
-  $("extra").textContent=gross?`Effective tax rate: ${(tax(gross)/gross*100).toFixed(1)}% · Marginal rate: ${(BANDS.find(([t])=>gross<=t)[1]*100).toFixed(1)}%`:"";
+  $("emp").textContent=ks?nzd(empGross*(1-esctRate(gross+empGross))):"$0 (you'd need to be in KiwiSaver)";
+  $("extra").textContent=gross?`You pay ${(tax(gross)/gross*100).toFixed(1)}% of your pay in income tax overall. Your next dollar is taxed at ${(BANDS.find(([t])=>gross<=t)[1]*100).toFixed(1)}%.`:"";
 }
 document.querySelectorAll("input,select").forEach(e=>e.addEventListener("input",calc));
 calc();
