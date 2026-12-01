@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://xlen979-uoa.github.io/nz-pay-calculator/sitemap.xml
