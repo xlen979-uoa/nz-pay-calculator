@@ -4,110 +4,139 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NZ Take Home Pay Calculator 2026-27 | Payslip Lab</title>
-<meta name="description" content="Work out your take-home pay in New Zealand for 2026-27. PAYE, ACC levy, KiwiSaver and student loan, by year, month, fortnight and week.">
+<meta name="description" content="Work out your take-home pay in New Zealand for 2026-27. PAYE, ACC levy, KiwiSaver and student loan, by week, fortnight, month or year.">
 <link rel="canonical" href="https://xlen979-uoa.github.io/nz-pay-calculator/">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"Payslip Lab NZ Take Home Pay Calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"NZD"}}
 </script>
 <style>
-:root{--paper:#f3efe6;--sheet:#fffdf8;--ink:#1c2b3a;--soft:#5d6873;--rule:#d9d2c3;--red:#a8321f;--green:#2f5d46}
+:root{--navy:#0e2540;--navy2:#173657;--sun:#ffcb3d;--ink:#14202e;--grey:#5f6b7a;--line:#e4e8ee;--bg:#f5f7fa;--ok:#0f7b52}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 "IBM Plex Sans",system-ui,sans-serif}
-a{color:var(--red);text-underline-offset:3px}
-.top{max-width:980px;margin:0 auto;padding:22px 20px 0;display:flex;justify-content:space-between;align-items:baseline;font-size:.9rem}
-.mark{font:700 1.15rem "Fraunces",Georgia,serif;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
-.mark span{color:var(--red)}
-main{max-width:980px;margin:0 auto;padding:10px 20px 70px}
-h1{font:700 clamp(1.9rem,4.5vw,2.9rem)/1.1 "Fraunces",Georgia,serif;letter-spacing:-.02em;margin:.6em 0 .3em;max-width:16em}
-h2{font:600 1.45rem/1.2 "Fraunces",Georgia,serif;margin:2.2em 0 .5em}
-.lead{color:var(--soft);max-width:38em;margin:0}
-.note{font-size:.85rem;color:var(--soft)}
-.tool{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px;margin-top:30px;align-items:start}
-@media (max-width:760px){.tool{grid-template-columns:1fr}}
-.inputs label{display:block;font-size:.8rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--soft);margin:18px 0 6px}
-.inputs input[type=number],.inputs select{width:100%;padding:11px 12px;border:1.5px solid var(--ink);border-radius:3px;background:var(--sheet);color:var(--ink);font:500 1.05rem "IBM Plex Mono",monospace}
-.inputs input:focus,.inputs select:focus{outline:3px solid #e9b8a9;outline-offset:1px}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.tick{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:.95rem;cursor:pointer}
-.tick input{width:18px;height:18px;accent-color:var(--red)}
-.card{background:var(--sheet);border:1px solid var(--rule);padding:24px 24px 20px;box-shadow:0 1px 0 var(--rule),0 12px 30px -18px rgba(28,43,58,.35);position:relative}
-.slip::after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:9px;background:radial-gradient(circle at 6px 0,transparent 5px,var(--sheet) 5.5px) 0 0/12px 9px repeat-x}
-.slip-head{display:flex;justify-content:space-between;font:600 .72rem "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);border-bottom:1.5px dashed var(--rule);padding-bottom:10px}
-.big{font:600 clamp(1.9rem,5vw,2.6rem) "IBM Plex Mono",monospace;color:var(--green);margin:14px 0 2px;letter-spacing:-.02em}
-table{width:100%;border-collapse:collapse;font:400 .92rem "IBM Plex Mono",monospace;margin-top:14px}
-th,td{padding:7px 4px;text-align:right;border-bottom:1px dotted var(--rule)}
-th:first-child,td:first-child{text-align:left;font-family:"IBM Plex Sans",sans-serif}
-thead th{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);font-weight:600}
-tr.total td{font-weight:600;border-top:1.5px solid var(--ink);border-bottom:none;padding-top:10px}
-.cta{margin-top:34px;border-left:4px solid var(--red);background:var(--sheet);box-shadow:none}
-.prose{max-width:40em}
-.prose p{margin:.7em 0}
-footer{max-width:980px;margin:0 auto;padding:24px 20px 50px;border-top:1px solid var(--rule);font-size:.82rem;color:var(--soft)}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--navy2)}
+.top{background:var(--navy);color:#fff;padding:0 max(20px,calc(50% - 520px));height:64px;display:flex;align-items:center;gap:28px}
+.top a{color:#d6e0ec;text-decoration:none;font-weight:500;font-size:.95rem}
+.top a:hover{color:#fff}
+.top .mark{color:#fff;font-weight:800;font-size:1.15rem;margin-right:auto;display:flex;align-items:center;gap:9px}
+.mark span{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:7px;background:var(--sun);color:var(--navy);font-size:.8rem;font-weight:800}
+.hero{background:var(--navy);color:#fff;padding:36px max(20px,calc(50% - 520px)) 140px}
+.hero h1,main>h1{font-size:clamp(2rem,4.6vw,3.1rem);line-height:1.08;letter-spacing:-.03em;font-weight:800;margin:0 0 12px;max-width:15em}
+.hero p{color:#c3d0de;margin:0;max-width:34em;font-size:1.08rem}
+main{max-width:1040px;margin:0 auto;padding:0 20px 60px}
+main>h1{margin-top:36px}
+.lead{color:var(--grey);font-size:1.08rem;max-width:36em}
+.calc{background:#fff;border-radius:18px;box-shadow:0 2px 4px rgba(14,37,64,.06),0 24px 60px -20px rgba(14,37,64,.35);margin-top:-110px;display:grid;grid-template-columns:5fr 6fr;overflow:hidden}
+@media(max-width:780px){.calc{grid-template-columns:1fr}}
+.fields{padding:28px;border-right:1px solid var(--line)}
+.field{margin-bottom:18px}
+.field label{display:block;font-weight:700;font-size:.9rem;margin-bottom:7px}
+.money{display:flex;border:1.5px solid #c9d2dd;border-radius:10px;overflow:hidden}
+.money:focus-within,select:focus{border-color:var(--navy2);box-shadow:0 0 0 3px rgba(23,54,87,.15)}
+.money b{padding:12px 0 12px 14px;color:var(--grey);font-weight:500}
+.money input{border:0;outline:0;flex:1;min-width:0;padding:12px 10px;font:700 1.2rem inherit;color:var(--ink);background:none}
+.money select{border:0;border-left:1.5px solid var(--line);border-radius:0;width:auto;box-shadow:none}
+select{width:100%;padding:12px;border:1.5px solid #c9d2dd;border-radius:10px;font:500 1rem inherit;color:var(--ink);background:#fff;outline:0}
+.toggle{display:flex;align-items:center;gap:10px;padding:10px 0;font-weight:500;cursor:pointer}
+.toggle input{width:20px;height:20px;accent-color:var(--navy2)}
+.result{padding:28px;background:var(--bg)}
+.seg{display:inline-flex;background:#e6ebf1;border-radius:999px;padding:4px;margin-bottom:18px}
+.seg button{border:0;background:none;padding:7px 14px;border-radius:999px;font:600 .88rem inherit;color:var(--grey);cursor:pointer}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.big{font-size:clamp(2.4rem,6vw,3.3rem);font-weight:800;letter-spacing:-.03em;line-height:1}
+.big small{font-size:1rem;font-weight:500;color:var(--grey);letter-spacing:0;margin-left:6px}
+.sub{color:var(--grey);margin:8px 0 18px}
+.lines{list-style:none;margin:0;padding:0}
+.lines li{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)}
+.lines li span:last-child{font-weight:600}
+.lines .neg span:last-child{color:#b42318}
+.lines .pos span:last-child{color:var(--ok)}
+.bar{display:flex;height:10px;border-radius:99px;overflow:hidden;margin:18px 0 8px;background:var(--line)}
+.bar i{display:block}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.8rem;color:var(--grey)}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px}
+.note{font-size:.85rem;color:var(--grey)}
+.product{margin:56px 0 0;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;background:var(--navy);color:#fff;border-radius:18px;padding:30px 32px}
+.product h2{margin:0 0 6px;font-size:1.45rem;letter-spacing:-.02em}
+.product p{margin:0;color:#c3d0de;max-width:36em}
+@media(max-width:780px){.product{grid-template-columns:1fr}}
+.buy{display:inline-block;background:var(--sun);color:var(--navy);font-weight:800;text-decoration:none;padding:14px 22px;border-radius:12px;white-space:nowrap}
+.buy:hover{background:#ffd666}
+.buy small{display:block;font-weight:500;font-size:.78rem;opacity:.8}
+.cta{margin-top:28px;padding:20px 24px;border-radius:14px;background:var(--bg)}
+.card{border:1px solid var(--line);border-radius:18px;padding:26px;margin-top:24px}
+.slip-head{display:flex;justify-content:space-between;font-weight:600;font-size:.9rem;color:var(--grey);margin-bottom:6px}
+table{width:100%;border-collapse:collapse;margin-top:18px}
+th,td{padding:9px 6px;text-align:right;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+thead th{font-size:.82rem;color:var(--grey);font-weight:600}
+tr.total td{font-weight:800;border-bottom:0}
+.prose{max-width:44em;margin-top:56px}
+.prose h2,main>h2{font-size:1.5rem;letter-spacing:-.02em;margin:1.8em 0 .4em}
+.prose p{margin:.6em 0}
+footer{background:var(--bg);color:var(--grey);font-size:.85rem;padding:28px max(20px,calc(50% - 520px));margin-top:40px}
 ul{padding-left:1.1em}
-.buy{display:inline-block;margin-top:14px;background:var(--red);color:#fff;text-decoration:none;font-weight:600;padding:11px 18px;border-radius:3px}
-.buy:hover{background:#8a2818}
-.buy small{font-weight:400;opacity:.85;margin-left:6px}
 </style>
 </head>
 <body>
-<header class="top"><a class="mark" href="https://xlen979-uoa.github.io/nz-pay-calculator/">Payslip<span>Lab</span></a><a href="https://xlen979-uoa.github.io/nz-pay-calculator/salaries/">Salary tables</a></header>
+<header class="top"><a class="mark" href="https://xlen979-uoa.github.io/nz-pay-calculator/"><span>PL</span>Payslip Lab</a><a href="https://xlen979-uoa.github.io/nz-pay-calculator/salaries/">Salary tables</a><a href="#planner">Budget planner</a></header>
+<section class="hero">
+  <h1>NZ take-home pay calculator</h1>
+  <p>See what lands in your account after PAYE, ACC, KiwiSaver and student loan. Rates for 1 April 2026 to 31 March 2027.</p>
+</section>
 <main>
-<h1>What you'll actually take home in 2026-27</h1>
-<p class="lead">Put in your pay and we'll show what's left after PAYE, ACC, KiwiSaver and your student loan, by week, fortnight, month and year.</p>
-
-<div class="tool">
-  <section class="inputs" aria-label="Your pay">
-    <div class="row2">
-      <div><label for="amount">Your pay ($)</label><input id="amount" type="number" inputmode="decimal" min="0" value="65000"></div>
-      <div><label for="period">Per</label>
-        <select id="period"><option value="1">Year</option><option value="12">Month</option><option value="26">Fortnight</option><option value="52">Week</option><option value="hour">Hour</option></select></div>
-    </div>
-    <div id="hoursBox" hidden><label for="hours">Hours a week</label><input id="hours" type="number" min="0" value="40"></div>
-    <label for="ks">KiwiSaver</label>
-    <select id="ks"><option value="0">Not in KiwiSaver</option><option value="0.03">3% (temporary reduction)</option><option value="0.035" selected>3.5% (default rate)</option><option value="0.04">4%</option><option value="0.06">6%</option><option value="0.08">8%</option><option value="0.10">10%</option></select>
-    <label class="tick"><input id="sl" type="checkbox"> I'm paying off a student loan</label>
-    <label class="tick"><input id="ietc" type="checkbox" checked> Include the IETC tax credit if I qualify</label>
+<div class="calc">
+  <section class="fields" aria-label="Your pay">
+    <div class="field"><label for="amount">Your pay</label>
+      <div class="money"><b>$</b><input id="amount" type="number" inputmode="decimal" min="0" value="65000">
+        <select id="period" aria-label="Pay period"><option value="1">per year</option><option value="12">per month</option><option value="26">per fortnight</option><option value="52">per week</option><option value="hour">per hour</option></select></div></div>
+    <div class="field" id="hoursBox" hidden><label for="hours">Hours a week</label><select id="hours"><option>20</option><option>30</option><option>32</option><option>35</option><option>37.5</option><option selected>40</option><option>45</option><option>50</option></select></div>
+    <div class="field"><label for="ks">KiwiSaver</label>
+      <select id="ks"><option value="0">I'm not in KiwiSaver</option><option value="3">3% (temporary reduction)</option><option value="3.5" selected>3.5% (default)</option><option value="4">4%</option><option value="6">6%</option><option value="8">8%</option><option value="10">10%</option></select></div>
+    <label class="toggle"><input id="sl" type="checkbox"> I have a student loan</label>
+    <label class="toggle"><input id="ietc" type="checkbox" checked> Add the IETC if I qualify</label>
   </section>
-
-  <section class="card slip" aria-live="polite">
-    <div class="slip-head"><span>Payslip estimate</span><span>Tax year 26/27</span></div>
+  <section class="result" aria-live="polite">
+    <div class="seg" role="group" aria-label="Show amounts per">
+      <button data-d="52" aria-pressed="true">Week</button><button data-d="26" aria-pressed="false">Fortnight</button><button data-d="12" aria-pressed="false">Month</button><button data-d="1" aria-pressed="false">Year</button>
+    </div>
     <div class="big" id="headline">–</div>
-    <div class="note" id="sub"></div>
-    <table>
-      <thead><tr><th></th><th>Year</th><th>Month</th><th>Fortnight</th><th>Week</th></tr></thead>
-      <tbody id="rows"></tbody>
-    </table>
-    <p class="note" id="extra"></p>
+    <div class="sub" id="sub"></div>
+    <ul class="lines" id="rows"></ul>
+    <div class="bar" id="bar"></div>
+    <div class="legend" id="legend"></div>
   </section>
 </div>
 
-<section class="card cta" id="planner">
-  <strong>Turn this into a budget.</strong> Your employer also puts about <span id="emp">–</span> a year into your KiwiSaver. If you want to plan where the rest goes, the Payslip Lab budget spreadsheet works out your pay the same way and splits it into bills, savings and spending.<br><a class="buy" href="https://buy.stripe.com/28EcN51oBa5Q0st4Gk2VG00">Get the budget planner, NZ$12<small>Excel · Google Sheets</small></a>
+<section class="product" id="planner">
+  <div><h2>Plan where your pay goes</h2>
+  <p>The Payslip Lab budget spreadsheet starts from your take-home pay, splits it into bills, savings and spending, and tracks each month from April to March. Your employer also adds about <span id="emp">–</span> a year to your KiwiSaver.</p></div>
+  <a class="buy" href="https://buy.stripe.com/28EcN51oBa5Q0st4Gk2VG00">Get it for NZ$12<small>Excel and Google Sheets</small></a>
 </section>
 
 <div class="prose">
 <p><a href="https://xlen979-uoa.github.io/nz-pay-calculator/salaries/">Look up take-home pay for any salary or hourly rate</a></p>
-
-<h2>How the numbers are worked out</h2>
+<h2>How it's worked out</h2>
 <p><strong>Income tax.</strong> Each slice of your income is taxed at its own rate: 10.5% up to $15,600, 17.5% up to $53,500, 30% up to $78,100, 33% up to $180,000 and 39% on anything above that.</p>
 <p><strong>ACC earners' levy.</strong> 1.75% of your earnings, stopping at $156,641. Nobody pays more than $2,741.22 a year.</p>
 <p><strong>KiwiSaver.</strong> The default rate went from 3% to 3.5% on 1 April 2026 and moves to 4% in April 2028. You can drop back to 3% for up to a year if you ask IRD. Your employer adds at least 3.5%, less employer contribution tax (ESCT).</p>
 <p><strong>Student loan.</strong> 12 cents of every dollar you earn above $24,128 a year.</p>
 <p><strong>IETC.</strong> Up to $520 a year off your tax if you earn between $24,000 and $70,000 and don't get Working for Families, a main benefit, NZ Super or a student allowance. It shrinks by 13 cents for each dollar over $66,000.</p>
-
 <h2>Good to know</h2>
-<p><strong>Will my payslip match exactly?</strong> Close, but not always to the dollar. Payroll works out PAYE one pay at a time, and any small difference gets sorted out at the end of the tax year.</p>
+<p><strong>Will my payslip match exactly?</strong> Close, but not always to the dollar. Payroll works out PAYE one pay at a time, and small differences are sorted out at the end of the tax year.</p>
 <p><strong>What about a second job?</strong> Second jobs use flat secondary tax codes, so this calculator won't be right for them. It assumes one main job on tax code M (or M SL with a student loan).</p>
 </div>
 </main>
-<footer>Payslip Lab is an independent tool and is not affiliated with Inland Revenue. Figures are estimates, not tax advice. Rates from IRD and ACC for the 2026-27 tax year. Check your own situation at <a href="https://www.ird.govt.nz/" rel="noopener">ird.govt.nz</a>.</footer>
+<footer>Payslip Lab is an independent tool and isn't affiliated with Inland Revenue. Figures are estimates, not tax advice. Rates from IRD and ACC for the 2026-27 tax year. Check your own situation at <a href="https://www.ird.govt.nz/" rel="noopener">ird.govt.nz</a>.</footer>
 <script>
 const BANDS=[[15600,.105],[53500,.175],[78100,.30],[180000,.33],[Infinity,.39]];
 const ACC_RATE=.0175, ACC_MAX=156641, SL_RATE=.12, SL_THRESH=24128;
+const COLORS={"PAYE income tax":"#0e2540","ACC levy":"#5a7da3","KiwiSaver":"#ffcb3d","Student loan":"#e0794a","Take-home":"#0f7b52"};
 const $=id=>document.getElementById(id);
 const nzd=v=>v.toLocaleString("en-NZ",{style:"currency",currency:"NZD",maximumFractionDigits:0});
+const NAMES={52:"week",26:"fortnight",12:"month",1:"year"};
+let per=52;
 function tax(inc){let t=0,prev=0;for(const[top,r]of BANDS){if(inc>prev)t+=(Math.min(inc,top)-prev)*r;prev=top}return t}
 function ietc(inc){if(inc<24000||inc>70000)return 0;return Math.max(0,520-Math.max(0,inc-66000)*.13)}
 function esctRate(inc){return inc<=18720?.105:inc<=64200?.175:inc<=93720?.30:inc<=216000?.33:.39}
@@ -115,21 +144,27 @@ function calc(){
   const amt=+$("amount").value||0, p=$("period").value;
   $("hoursBox").hidden=p!=="hour";
   const gross=p==="hour"?amt*(+$("hours").value||0)*52:amt*+p;
-  const ks=+$("ks").value;
-  const items=[["Gross pay",gross],["PAYE income tax",-tax(gross)]];
-  if($("ietc").checked&&ietc(gross)>0)items.push(["IETC credit",ietc(gross)]);
-  items.push(["ACC earners' levy",-Math.min(gross,ACC_MAX)*ACC_RATE]);
-  if(ks)items.push(["KiwiSaver "+(ks*100)+"%",-gross*ks]);
-  if($("sl").checked)items.push(["Student loan",-Math.max(0,gross-SL_THRESH)*SL_RATE]);
-  const net=items.reduce((s,[,v])=>s+v,0);
-  items.push(["Take-home pay",net]);
-  $("rows").innerHTML=items.map(([k,v],i)=>`<tr${i===items.length-1?' class="total"':''}><td>${k}</td>${[1,12,26,52].map(d=>`<td>${nzd(v/d)}</td>`).join("")}</tr>`).join("");
-  $("headline").textContent=gross?`${nzd(net/52)} a week`:"–";
-  $("sub").textContent=gross?`${nzd(net/26)} a fortnight · ${nzd(net)} a year`:"";
-  const empGross=gross*(ks===.03?.03:.035);
-  $("emp").textContent=ks?nzd(empGross*(1-esctRate(gross+empGross))):"$0 (you'd need to be in KiwiSaver)";
-  $("extra").textContent=gross?`You pay ${(tax(gross)/gross*100).toFixed(1)}% of your pay in income tax overall. Your next dollar is taxed at ${(BANDS.find(([t])=>gross<=t)[1]*100).toFixed(1)}%.`:"";
+  const ksPct=+$("ks").value, ks=ksPct/100;
+  const credit=$("ietc").checked?ietc(gross):0;
+  const parts=[["PAYE income tax",tax(gross)-credit],["ACC levy",Math.min(gross,ACC_MAX)*ACC_RATE]];
+  if(ks)parts.push(["KiwiSaver",gross*ks]);
+  if($("sl").checked)parts.push(["Student loan",Math.max(0,gross-SL_THRESH)*SL_RATE]);
+  const net=gross-parts.reduce((s,[,v])=>s+v,0);
+  const rows=[["Gross pay",gross,""],["PAYE income tax",-tax(gross),"neg"]];
+  if(credit)rows.push(["IETC credit",credit,"pos"]);
+  rows.push(["ACC earners' levy",-parts[1][1],"neg"]);
+  if(ks)rows.push([`KiwiSaver ${ksPct}%`,-gross*ks,"neg"]);
+  if($("sl").checked)rows.push(["Student loan",-Math.max(0,gross-SL_THRESH)*SL_RATE,"neg"]);
+  $("rows").innerHTML=rows.map(([k,v,c])=>`<li class="${c}"><span>${k}</span><span>${nzd(v/per)}</span></li>`).join("");
+  $("headline").innerHTML=gross?`${nzd(net/per)}<small>a ${NAMES[per]}</small>`:"–";
+  $("sub").textContent=gross?`You keep ${Math.round(net/gross*100)}% of your pay. Your next dollar is taxed at ${(BANDS.find(([t])=>gross<=t)[1]*100).toFixed(1)}%.`:"";
+  const segs=[...parts,["Take-home",net]].filter(([,v])=>v>0);
+  $("bar").innerHTML=gross?segs.map(([k,v])=>`<i style="width:${v/gross*100}%;background:${COLORS[k]}"></i>`).join(""):"";
+  $("legend").innerHTML=gross?segs.map(([k])=>`<span><i style="background:${COLORS[k]}"></i>${k}</span>`).join(""):"";
+  const empGross=gross*(ksPct===3?.03:.035);
+  $("emp").textContent=ks?nzd(empGross*(1-esctRate(gross+empGross))):"$0 (you'd need to join)";
 }
+document.querySelectorAll(".seg button").forEach(b=>b.addEventListener("click",()=>{per=+b.dataset.d;document.querySelectorAll(".seg button").forEach(x=>x.setAttribute("aria-pressed",x===b));calc()}));
 document.querySelectorAll("input,select").forEach(e=>e.addEventListener("input",calc));
 calc();
 </script>

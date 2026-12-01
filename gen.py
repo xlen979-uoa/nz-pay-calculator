@@ -39,8 +39,8 @@ def table(rows):
 
 
 CSS = (ROOT / "index.html").read_text(encoding="utf-8").split("<style>")[1].split("</style>")[0]
-FONTS = '<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">'
-HEADER = f'<header class="top"><a class="mark" href="{BASE}">Payslip<span>Lab</span></a><a href="{BASE}salaries/">Salary tables</a></header>'
+FONTS = '<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">'
+HEADER = f'<header class="top"><a class="mark" href="{BASE}"><span>PL</span>Payslip Lab</a><a href="{BASE}salaries/">Salary tables</a><a href="{BASE}#planner">Budget planner</a></header>'
 FOOT = '<footer>Payslip Lab is independent and not affiliated with Inland Revenue. Estimates for one main job (tax code M), tax year 1 April 2026 to 31 March 2027. Not tax advice; check <a href="https://www.ird.govt.nz/">ird.govt.nz</a>.</footer>'
 
 
@@ -51,11 +51,11 @@ def page(path, title, desc, h1, lead, gross, nav):
 <title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{BASE}{path}">{FONTS}<style>{CSS}</style></head>
 <body>{HEADER}<main>
 <h1>{h1}</h1><p class="lead">{lead}</p>
-<section class="card slip" style="margin-top:26px"><div class="slip-head"><span>Payslip estimate</span><span>KiwiSaver 3.5% · no student loan</span></div>
+<section class="card"><div class="slip-head"><span>Payslip estimate</span><span>KiwiSaver 3.5% · no student loan</span></div>
 <div class="big">{m(net / 52)} / week · {m(net)} / year</div>{table(breakdown(gross))}
 <p class="note">Effective tax rate {tax(gross) / gross * 100:.1f}%. With a student loan, take-home is {m(net_sl)} a year ({m(net_sl / 52)} a week).</p></section>
-<section class="card cta"><strong>Different KiwiSaver rate, a student loan, or other hours?</strong> <a href="{BASE}">Put your own numbers into the calculator</a>.</section>
-<section class="card cta"><strong>Know where the {m(net / 12)} a month goes.</strong> The Payslip Lab budget spreadsheet starts from your take-home pay and splits it into bills, savings and spending, with a month-by-month tracker for the tax year.<br><a class="buy" href="https://buy.stripe.com/28EcN51oBa5Q0st4Gk2VG00">Get the budget planner, NZ$12<small>Excel · Google Sheets</small></a></section>
+<section class="cta"><strong>Different KiwiSaver rate, a student loan, or other hours?</strong> <a href="{BASE}">Put your own numbers into the calculator</a>.</section>
+<section class="product"><div><h2>Know where the {m(net / 12)} a month goes</h2><p>The Payslip Lab budget spreadsheet starts from your take-home pay, splits it into bills, savings and spending, and tracks each month of the tax year.</p></div><a class="buy" href="https://buy.stripe.com/28EcN51oBa5Q0st4Gk2VG00">Get it for NZ$12<small>Excel and Google Sheets</small></a></section>
 <h2>Nearby amounts</h2><p>{nav}</p>
 </main>{FOOT}</body></html>"""
     out = ROOT / path / "index.html"
