@@ -55,6 +55,7 @@ def page(path, title, desc, h1, lead, gross, nav):
 <div class="big">{m(net / 52)} / week · {m(net)} / year</div>{table(breakdown(gross))}
 <p class="note">Effective tax rate {tax(gross) / gross * 100:.1f}%. With a student loan, take-home is {m(net_sl)} a year ({m(net_sl / 52)} a week).</p></section>
 <section class="card cta"><strong>Different KiwiSaver rate, a student loan, or other hours?</strong> <a href="{BASE}">Put your own numbers into the calculator</a>.</section>
+<section class="card cta"><strong>Know where the {m(net / 12)} a month goes.</strong> The Payslip Lab budget spreadsheet starts from your take-home pay and splits it into bills, savings and spending, with a month-by-month tracker for the tax year.<br><a class="buy" href="https://buy.stripe.com/28EcN51oBa5Q0st4Gk2VG00">Get the budget planner, NZ$12<small>Excel · Google Sheets</small></a></section>
 <h2>Nearby amounts</h2><p>{nav}</p>
 </main>{FOOT}</body></html>"""
     out = ROOT / path / "index.html"
