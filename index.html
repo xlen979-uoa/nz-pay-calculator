@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NZ Take Home Pay Calculator 2026-27 | PAYE, KiwiSaver, ACC & Student Loan</title>
+<meta name="description" content="Free New Zealand take-home pay calculator for the 2026-27 tax year. Work out PAYE income tax, ACC earners' levy (1.75%), KiwiSaver (3.5% default) and student loan deductions from your salary or hourly wage.">
+<link rel="canonical" href="https://xlen979-uoa.github.io/nz-pay-calculator/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"NZ Take Home Pay Calculator 2026-27","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"NZD"}}
+</script>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2430;--muted:#5b6677;--line:#e3e6eb;--accent:#0b6e4f;--accent-soft:#e6f2ee}
+@media (prefers-color-scheme:dark){:root{--bg:#12161c;--card:#1a2029;--ink:#e8ecf1;--muted:#9aa5b4;--line:#2a323d;--accent:#3fbf8f;--accent-soft:#1d3a30}}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+main{max-width:860px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:1.7rem;margin:.2em 0}
+h2{font-size:1.2rem;margin-top:2em}
+p.lead{color:var(--muted);margin-top:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin-top:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:4px}
+input,select{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:1rem}
+.check{display:flex;gap:8px;align-items:center;font-size:.95rem;color:var(--ink)}
+.check input{width:auto}
+.big{font-size:2.1rem;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+thead th{font-size:.8rem;color:var(--muted);font-weight:600}
+tr.total td{font-weight:700;border-bottom:none}
+.note{font-size:.85rem;color:var(--muted)}
+.cta{background:var(--accent-soft);border-color:transparent}
+footer{margin-top:40px;font-size:.8rem;color:var(--muted)}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<main>
+<h1>NZ Take Home Pay Calculator 2026-27</h1>
+<p class="lead">Work out your pay after PAYE tax, ACC earners' levy, KiwiSaver and student loan. Updated for the tax year 1 April 2026 – 31 March 2027.</p>
+
+<section class="card" aria-label="Your pay">
+  <div class="grid">
+    <div><label for="amount">Pay amount ($)</label><input id="amount" type="number" inputmode="decimal" min="0" value="65000"></div>
+    <div><label for="period">Per</label>
+      <select id="period"><option value="1">Year</option><option value="12">Month</option><option value="26">Fortnight</option><option value="52">Week</option><option value="hour">Hour</option></select></div>
+    <div id="hoursBox" hidden><label for="hours">Hours per week</label><input id="hours" type="number" min="0" value="40"></div>
+    <div><label for="ks">KiwiSaver</label>
+      <select id="ks"><option value="0">Not a member</option><option value="0.03">3% (temporary reduction)</option><option value="0.035" selected>3.5% (default)</option><option value="0.04">4%</option><option value="0.06">6%</option><option value="0.08">8%</option><option value="0.10">10%</option></select></div>
+  </div>
+  <div class="grid" style="margin-top:14px">
+    <label class="check"><input id="sl" type="checkbox"> I have a student loan</label>
+    <label class="check"><input id="ietc" type="checkbox" checked> Claim IETC (independent earner tax credit)</label>
+  </div>
+</section>
+
+<section class="card" aria-live="polite">
+  <div class="note">Take-home pay</div>
+  <div class="big" id="headline">–</div>
+  <table>
+    <thead><tr><th></th><th>Year</th><th>Month</th><th>Fortnight</th><th>Week</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p class="note" id="extra"></p>
+</section>
+
+<section class="card cta">
+  <strong>Planning a budget?</strong> Your employer also pays <span id="emp">–</span>/year into your KiwiSaver (before ESCT). Use your take-home figure above to plan a weekly budget, and check your KiwiSaver fund type on <a href="https://sorted.org.nz/tools/kiwisaver-fund-finder/" rel="noopener">Sorted</a>.
+</section>
+
+<h2>How NZ take-home pay is calculated (2026-27)</h2>
+<p><strong>PAYE income tax</strong> is charged in bands: 10.5% on income up to $15,600; 17.5% from $15,601 to $53,500; 30% from $53,501 to $78,100; 33% from $78,101 to $180,000; and 39% above $180,000.</p>
+<p><strong>ACC earners' levy</strong> is 1.75% (including GST) of your earnings, up to a maximum of $156,641, so the most anyone pays is $2,741.22 a year.</p>
+<p><strong>KiwiSaver</strong>: the default employee rate rose from 3% to 3.5% on 1 April 2026 and will rise to 4% on 1 April 2028. You can apply for a temporary reduction to 3%. Your employer contributes at least the same rate, minus employer superannuation contribution tax (ESCT).</p>
+<p><strong>Student loan</strong> repayments are 12% of every dollar you earn over the annual threshold of $24,128.</p>
+<p><strong>IETC</strong> gives up to $520 a year ($10 a week) if you earn between $24,000 and $70,000 and don't get Working for Families, a main benefit, NZ Super or a student allowance. It reduces by 13 cents for each dollar over $66,000.</p>
+
+<h2>FAQ</h2>
+<p><strong>Is this exactly what my payslip will show?</strong> It's an annualised estimate. PAYE on each payslip is calculated per pay period, so individual payslips can differ by a few dollars, which is squared up at the end of the tax year.</p>
+<p><strong>Does this work for secondary jobs?</strong> No. Secondary employment uses flat secondary tax codes. This calculator assumes a single main job (tax code M or M SL).</p>
+
+<footer>
+  <p>Estimates only, not tax or financial advice. Rates from Inland Revenue and ACC for 2026-27. Always check with <a href="https://www.ird.govt.nz/" rel="noopener">IRD</a> for your own situation.</p>
+</footer>
+</main>
+<script>
+const BANDS=[[15600,.105],[53500,.175],[78100,.30],[180000,.33],[Infinity,.39]];
+const ACC_RATE=.0175, ACC_MAX=156641, SL_RATE=.12, SL_THRESH=24128;
+const $=id=>document.getElementById(id);
+const nzd=v=>v.toLocaleString("en-NZ",{style:"currency",currency:"NZD",maximumFractionDigits:0});
+function tax(inc){let t=0,prev=0;for(const[top,r]of BANDS){if(inc>prev)t+=(Math.min(inc,top)-prev)*r;prev=top}return t}
+function ietc(inc){if(inc<24000||inc>70000)return 0;return Math.max(0,520-Math.max(0,inc-66000)*.13)}
+function esctRate(inc){return inc<=18720?.105:inc<=64200?.175:inc<=93720?.30:inc<=216000?.33:.39}
+function calc(){
+  const amt=+$("amount").value||0, p=$("period").value;
+  $("hoursBox").hidden=p!=="hour";
+  const gross=p==="hour"?amt*(+$("hours").value||0)*52:amt*+p;
+  const ks=+$("ks").value;
+  const items=[["Gross pay",gross],["PAYE tax",-tax(gross)]];
+  if($("ietc").checked&&ietc(gross)>0)items.push(["IETC credit",ietc(gross)]);
+  items.push(["ACC earners' levy",-Math.min(gross,ACC_MAX)*ACC_RATE]);
+  if(ks)items.push(["KiwiSaver ("+(ks*100)+"%)",-gross*ks]);
+  if($("sl").checked)items.push(["Student loan",-Math.max(0,gross-SL_THRESH)*SL_RATE]);
+  const net=items.reduce((s,[,v])=>s+v,0);
+  items.push(["Take-home pay",net]);
+  $("rows").innerHTML=items.map(([k,v],i)=>`<tr${i===items.length-1?' class="total"':''}><td>${k}</td>${[1,12,26,52].map(d=>`<td>${nzd(v/d)}</td>`).join("")}</tr>`).join("");
+  $("headline").textContent=gross?`${nzd(net/52)} / week · ${nzd(net)} / year`:"–";
+  const empGross=gross*(ks===.03?.03:.035);
+  $("emp").textContent=ks?nzd(empGross*(1-esctRate(gross+empGross))):"$0 (join KiwiSaver to get it)";
+  $("extra").textContent=gross?`Effective tax rate: ${(tax(gross)/gross*100).toFixed(1)}% · Marginal rate: ${(BANDS.find(([t])=>gross<=t)[1]*100).toFixed(1)}%`:"";
+}
+document.querySelectorAll("input,select").forEach(e=>e.addEventListener("input",calc));
+calc();
+</script>
+</body>
+</html>
