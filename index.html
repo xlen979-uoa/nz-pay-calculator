@@ -4,20 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PAYE Calculator NZ 2026-27 | Take-Home Pay After Tax | Payslip Lab</title>
-<meta name="description" content="Free NZ PAYE calculator for 2026-27. Work out your take-home pay PAYE, ACC levy, KiwiSaver and student loan, by week, fortnight, month or year.">
+<meta name="description" content="Free NZ PAYE calculator for 2026-27. Every tax code (M, ME, SB, S, SH, ST, SA, SL), second jobs, employer KiwiSaver after ESCT, pay-rise and 2025-26 comparison, PAYE per pay to the cent.">
 <link rel="canonical" href="https://xlen979-uoa.github.io/nz-pay-calculator/">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"Payslip Lab NZ Take Home Pay Calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"NZD"}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"Payslip Lab NZ PAYE Calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"NZD"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What secondary tax code should I use in NZ?","acceptedAnswer":{"@type":"Answer","text":"Add up your expected income from all jobs for the year. Up to $15,600 use SB (10.5%), $15,601 to $53,500 use S (17.5%), $53,501 to $78,100 use SH (30%), $78,101 to $180,000 use ST (33%) and over $180,000 use SA (39%). Add SL if you have a student loan. ACC levy of 1.75% is deducted on top."}},
+{"@type":"Question","name":"What is the difference between tax code M and ME?","acceptedAnswer":{"@type":"Answer","text":"Both are for your main job. ME also gives you the independent earner tax credit (IETC) through your pay, up to $10 a week, if you earn between $24,000 and $70,000 a year and don't get Working for Families, a main benefit, NZ Super, a veteran's pension or a student allowance."}},
+{"@type":"Question","name":"How do I calculate PAYE for each pay?","acceptedAnswer":{"@type":"Answer","text":"Multiply one pay by the number of pays in a year (52 weekly, 26 fortnightly, 12 monthly), work out the annual income tax on that amount, divide it back by the number of pays, then add the 1.75% ACC earners' levy. For $1,250 a week on code M that is $247.26 PAYE, the same as IRD's IR340 tables for 2026-27."}},
+{"@type":"Question","name":"Why is so much tax taken from my second job?","acceptedAnswer":{"@type":"Answer","text":"Secondary codes take a flat rate from every dollar, with no lower bands. If the code matches your total income the year usually comes out close to right. If it is too high you get a refund at the end of the year; if it is too low you get a tax bill."}}]}
 </script>
 <style>
-:root{--navy:#0e2540;--navy2:#173657;--sun:#ffcb3d;--ink:#14202e;--grey:#5f6b7a;--line:#e4e8ee;--bg:#f5f7fa;--ok:#0f7b52}
+:root{--navy:#0e2540;--navy2:#173657;--sun:#ffcb3d;--ink:#14202e;--grey:#5f6b7a;--line:#e4e8ee;--bg:#f5f7fa;--ok:#0f7b52;--bad:#b42318}
 *{box-sizing:border-box}
 body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums}
 a{color:var(--navy2)}
 .top{background:var(--navy);color:#fff;padding:0 max(20px,calc(50% - 520px));height:64px;display:flex;align-items:center;gap:28px}
-.top a{color:#d6e0ec;text-decoration:none;font-weight:500;font-size:.95rem}
+.top a{color:#d6e0ec;text-decoration:none;font-weight:500;font-size:.95rem;white-space:nowrap}
 .top a:hover{color:#fff}
 .top .mark{color:#fff;font-weight:800;font-size:1.15rem;margin-right:auto;display:flex;align-items:center;gap:9px}
 .mark span{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:7px;background:var(--sun);color:var(--navy);font-size:.8rem;font-weight:800}
@@ -28,35 +35,65 @@ main{max-width:1040px;margin:0 auto;padding:0 20px 60px}
 main>h1{margin-top:36px}
 .lead{color:var(--grey);font-size:1.08rem;max-width:36em}
 .calc{background:#fff;border-radius:18px;box-shadow:0 2px 4px rgba(14,37,64,.06),0 24px 60px -20px rgba(14,37,64,.35);margin-top:-110px;display:grid;grid-template-columns:5fr 6fr;overflow:hidden}
-@media(max-width:780px){.calc{grid-template-columns:1fr}}
+@media(max-width:780px){.calc{grid-template-columns:minmax(0,1fr)}.fields{border-right:0;border-bottom:1px solid var(--line)}}
+.fields,.result{min-width:0}
 .fields{padding:28px;border-right:1px solid var(--line)}
 .field{margin-bottom:18px}
-.field label{display:block;font-weight:700;font-size:.9rem;margin-bottom:7px}
-.money{display:flex;border:1.5px solid #c9d2dd;border-radius:10px;overflow:hidden}
-.money:focus-within,select:focus{border-color:var(--navy2);box-shadow:0 0 0 3px rgba(23,54,87,.15)}
+.field label,.flabel{display:block;font-weight:700;font-size:.9rem;margin-bottom:7px}
+.hint{font-size:.8rem;color:var(--grey);margin-top:5px}
+.money{display:flex;border:1.5px solid #c9d2dd;border-radius:10px;overflow:hidden;background:#fff}
+.money:focus-within,select:focus,.num:focus{border-color:var(--navy2);box-shadow:0 0 0 3px rgba(23,54,87,.15)}
 .money b{padding:12px 0 12px 14px;color:var(--grey);font-weight:500}
-.money input{border:0;outline:0;flex:1;min-width:0;padding:12px 10px;font:700 1.2rem inherit;color:var(--ink);background:none}
-.money select{border:0;border-left:1.5px solid var(--line);border-radius:0;width:auto;box-shadow:none}
-select{width:100%;padding:12px;border:1.5px solid #c9d2dd;border-radius:10px;font:500 1rem inherit;color:var(--ink);background:#fff;outline:0}
-.toggle{display:flex;align-items:center;gap:10px;padding:10px 0;font-weight:500;cursor:pointer}
-.toggle input{width:20px;height:20px;accent-color:var(--navy2)}
+.money input{border:0;outline:0;flex:1;min-width:0;padding:12px 10px;font-family:inherit;font-size:1.2rem;font-weight:700;color:var(--ink);background:none}
+.money select{flex:none;max-width:48%;border:0;border-left:1.5px solid var(--line);border-radius:0;width:auto;box-shadow:none}
+select,.num{width:100%;padding:12px;border:1.5px solid #c9d2dd;border-radius:10px;font-family:inherit;font-size:1rem;font-weight:500;color:var(--ink);background:#fff;outline:0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.toggle{display:flex;align-items:flex-start;gap:10px;padding:8px 0;font-weight:500;cursor:pointer;line-height:1.4}
+.toggle input{width:20px;height:20px;margin:0;flex:none;accent-color:var(--navy2)}
+.toggle small{display:block;color:var(--grey);font-size:.8rem;font-weight:400}
 .result{padding:28px;background:var(--bg)}
 .seg{display:inline-flex;background:#e6ebf1;border-radius:999px;padding:4px;margin-bottom:18px}
-.seg button{border:0;background:none;padding:7px 14px;border-radius:999px;font:600 .88rem inherit;color:var(--grey);cursor:pointer}
+.seg button{border:0;background:none;padding:7px 14px;border-radius:999px;font-family:inherit;font-size:.88rem;font-weight:600;line-height:1.4;color:var(--grey);cursor:pointer}
 .seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.fields .seg{display:flex;margin-bottom:0}.fields .seg button{flex:1}
+.rhead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.code{display:inline-flex;align-items:center;gap:7px;background:var(--navy);color:#fff;border-radius:8px;padding:6px 10px;font-size:.8rem;font-weight:500;white-space:nowrap}
+.code b{background:var(--sun);color:var(--navy);border-radius:5px;padding:1px 7px;font-weight:800;letter-spacing:.02em}
 .big{font-size:clamp(2.4rem,6vw,3.3rem);font-weight:800;letter-spacing:-.03em;line-height:1}
 .big small{font-size:1rem;font-weight:500;color:var(--grey);letter-spacing:0;margin-left:6px}
 .sub{color:var(--grey);margin:8px 0 18px}
 .lines{list-style:none;margin:0;padding:0}
-.lines li{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)}
-.lines li span:last-child{font-weight:600}
-.lines .neg span:last-child{color:#b42318}
+.lines li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.lines li span:last-child{font-weight:600;white-space:nowrap}
+.lines .neg span:last-child{color:var(--bad)}
 .lines .pos span:last-child{color:var(--ok)}
+.lines .muted{color:var(--grey);font-size:.88rem}
 .bar{display:flex;height:10px;border-radius:99px;overflow:hidden;margin:18px 0 8px;background:var(--line)}
 .bar i{display:block}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.8rem;color:var(--grey)}
 .legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px}
 .note{font-size:.85rem;color:var(--grey)}
+.slip{margin-top:20px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.slip h3{margin:0 0 8px;font-size:.82rem;text-transform:uppercase;letter-spacing:.06em;color:var(--grey)}
+.slip dl{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin:0}
+.slip dt{color:var(--grey)}.slip dd{margin:0;font-weight:700;text-align:right}
+.slip p{margin:8px 0 0;font-size:.8rem;color:var(--grey);line-height:1.45}
+.flag{margin-top:12px;border-radius:12px;padding:12px 16px;font-size:.92rem;line-height:1.5}
+.flag.good{background:#e6f4ee;color:#0b5c3d}.flag.warn{background:#fdf0e9;color:#8a3412}
+.actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.btn{border:1.5px solid #c9d2dd;background:#fff;color:var(--ink);border-radius:10px;padding:9px 14px;font-family:inherit;font-size:.88rem;font-weight:600;line-height:1.2;cursor:pointer}
+.btn:hover{border-color:var(--navy2)}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:28px}
+@media(max-width:780px){.compare{grid-template-columns:minmax(0,1fr)}}
+.compare .card{margin-top:0}
+.card h2{margin:0 0 4px;font-size:1.2rem;letter-spacing:-.02em}
+.card .note{margin:0 0 14px}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:14px 0}
+.vs div{background:var(--bg);border-radius:10px;padding:10px 12px}
+.vs span{display:block;font-size:.8rem;color:var(--grey)}
+.vs strong{font-size:1.15rem}
+.delta{font-size:1.6rem;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.delta small{font-size:.9rem;font-weight:500;color:var(--grey);letter-spacing:0}
 .product{margin:56px 0 0;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;background:var(--navy);color:#fff;border-radius:18px;padding:30px 32px}
 .product h2{margin:0 0 6px;font-size:1.45rem;letter-spacing:-.02em}
 .product p{margin:0;color:#c3d0de;max-width:36em}
@@ -67,106 +104,240 @@ select{width:100%;padding:12px;border:1.5px solid #c9d2dd;border-radius:10px;fon
 .cta{margin-top:28px;padding:20px 24px;border-radius:14px;background:var(--bg)}
 .card{border:1px solid var(--line);border-radius:18px;padding:26px;margin-top:24px}
 .slip-head{display:flex;justify-content:space-between;font-weight:600;font-size:.9rem;color:var(--grey);margin-bottom:6px}
+details.card summary{cursor:pointer;font-weight:700}
+.tablewrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse;margin-top:18px}
-th,td{padding:9px 6px;text-align:right;border-bottom:1px solid var(--line)}
+th,td{padding:9px 6px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
 th:first-child,td:first-child{text-align:left}
 thead th{font-size:.82rem;color:var(--grey);font-weight:600}
 tr.total td{font-weight:800;border-bottom:0}
 .prose{max-width:44em;margin-top:56px}
 .prose h2,main>h2{font-size:1.5rem;letter-spacing:-.02em;margin:1.8em 0 .4em}
+.prose h3{font-size:1.08rem;margin:1.4em 0 .2em}
 .prose p{margin:.6em 0}
+.codes{width:auto;min-width:min(100%,420px)}
 footer{background:var(--bg);color:var(--grey);font-size:.85rem;padding:28px max(20px,calc(50% - 520px));margin-top:40px}
 ul{padding-left:1.1em}
+[hidden]{display:none!important}
+@media(max-width:480px){.top{gap:16px}.top a{font-size:.85rem}.top .mark{font-size:1.05rem}.rhead .seg{margin-bottom:10px}.fields,.result{padding:22px 18px}.card{padding:20px 18px}.product{padding:24px 20px}.seg button{padding:7px 11px}}
+@media print{
+  .top a:not(.mark),.hero p,.product,.prose,.actions,.cta,.noprint{display:none!important}
+  .hero{padding:12px 0 8px;background:none;color:var(--ink)}.top{background:none;color:var(--ink);height:auto;padding:0}.top .mark{color:var(--ink)}
+  .calc{margin-top:8px;box-shadow:none;border:1px solid var(--line)}
+  .result{background:#fff}main{padding:0}footer{background:none;padding:8px 0}
+  .card,.calc{break-inside:avoid}
+  body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
 </style>
 </head>
 <body>
 <header class="top"><a class="mark" href="https://xlen979-uoa.github.io/nz-pay-calculator/"><span>PL</span>Payslip Lab</a><a href="https://xlen979-uoa.github.io/nz-pay-calculator/salaries/">Salary tables</a><a href="#planner">Budget planner</a></header>
 <section class="hero">
-  <h1>PAYE calculator NZ 2026-27</h1>
-  <p>See what lands in your account after PAYE, ACC, KiwiSaver and student loan. Rates for 1 April 2026 to 31 March 2027.</p>
+  <h1>PAYE Calculator NZ 2026-27</h1>
+  <p>Take-home pay after PAYE, ACC, KiwiSaver and student loan, for your main job or a second job on any tax code. Rates for 1 April 2026 to 31 March 2027, checked against IRD's tax tables.</p>
 </section>
 <main>
 <div class="calc">
   <section class="fields" aria-label="Your pay">
     <div class="field"><label for="amount">Your pay</label>
-      <div class="money"><b>$</b><input id="amount" type="number" inputmode="decimal" min="0" value="65000">
+      <div class="money"><b>$</b><input id="amount" type="number" inputmode="decimal" min="0" step="any" value="65000">
         <select id="period" aria-label="Pay period"><option value="1">per year</option><option value="12">per month</option><option value="26">per fortnight</option><option value="52">per week</option><option value="hour">per hour</option></select></div></div>
-    <div class="field" id="hoursBox" hidden><label for="hours">Hours a week</label><select id="hours"><option>20</option><option>30</option><option>32</option><option>35</option><option>37.5</option><option selected>40</option><option>45</option><option>50</option></select></div>
-    <div class="field"><label for="ks">KiwiSaver</label>
-      <select id="ks"><option value="0">I'm not in KiwiSaver</option><option value="3">3% (temporary reduction)</option><option value="3.5" selected>3.5% (default)</option><option value="4">4%</option><option value="6">6%</option><option value="8">8%</option><option value="10">10%</option></select></div>
-    <label class="toggle"><input id="sl" type="checkbox"> I have a student loan</label>
-    <label class="toggle"><input id="ietc" type="checkbox" checked> Add the IETC if I qualify</label>
+    <div id="hourBox" hidden>
+      <div class="field"><label for="hours">Hours a week</label><input class="num" id="hours" type="number" inputmode="decimal" min="0" max="100" step="any" value="40"></div>
+      <label class="toggle"><input id="hol" type="checkbox"><span>Add 8% holiday pay<small>For casual work, where holiday pay is paid with each pay</small></span></label>
+    </div>
+    <div class="field"><span class="flabel" id="jobLbl">This job is my</span>
+      <div class="seg" role="group" aria-labelledby="jobLbl" id="job"><button type="button" data-v="main" aria-pressed="true">Main job</button><button type="button" data-v="second" aria-pressed="false">Second job</button></div></div>
+    <div id="mainBox"><label class="toggle"><input id="ietc" type="checkbox" checked><span>I can get the IETC (tax code ME)<small>Income $24,000 to $70,000, no Working for Families, main benefit, NZ Super or student allowance</small></span></label></div>
+    <div id="secBox" hidden>
+      <div class="field"><label for="other">Income from my main job, a year</label>
+        <div class="money"><b>$</b><input id="other" type="number" inputmode="decimal" min="0" step="any" value="50000"></div></div>
+      <div class="field"><label for="code">Secondary tax code</label>
+        <select id="code"><option value="auto">Pick for me</option><option value="SB">SB · 10.5%</option><option value="S">S · 17.5%</option><option value="SH">SH · 30%</option><option value="ST">ST · 33%</option><option value="SA">SA · 39%</option></select>
+        <div class="hint" id="codeHint"></div></div>
+    </div>
+    <div class="two">
+      <div class="field"><label for="ks">KiwiSaver (you)</label>
+        <select id="ks"><option value="0">Not a member</option><option value="3">3% (reduced)</option><option value="3.5" selected>3.5% default</option><option value="4">4%</option><option value="6">6%</option><option value="8">8%</option><option value="10">10%</option></select></div>
+      <div class="field" id="empBox"><label for="emp">Employer pays</label>
+        <select id="emp"><option value="3">3%</option><option value="3.5" selected>3.5% (min)</option><option value="4">4%</option><option value="5">5%</option><option value="6">6%</option><option value="8">8%</option><option value="10">10%</option></select></div>
+    </div>
+    <label class="toggle"><input id="sl" type="checkbox"><span>I have a student loan<small>Adds SL to your tax code</small></span></label>
+    <div class="field" style="margin:12px 0 0"><label for="year">Tax year</label>
+      <select id="year"><option value="2026-27">2026-27 (this year)</option><option value="2025-26">2025-26 (last year)</option></select></div>
   </section>
   <section class="result" aria-live="polite">
-    <div class="seg" role="group" aria-label="Show amounts per">
-      <button data-d="52" aria-pressed="true">Week</button><button data-d="26" aria-pressed="false">Fortnight</button><button data-d="12" aria-pressed="false">Month</button><button data-d="1" aria-pressed="false">Year</button>
+    <div class="rhead">
+      <div class="seg" role="group" aria-label="Show amounts per" id="per">
+        <button type="button" data-d="52" aria-pressed="true">Week</button><button type="button" data-d="26" aria-pressed="false">Fortnight</button><button type="button" data-d="12" aria-pressed="false">Month</button><button type="button" data-d="1" aria-pressed="false">Year</button>
+      </div>
+      <span class="code" title="Tax code to give your employer on your IR330">Tax code <b id="codeChip">M</b></span>
     </div>
     <div class="big" id="headline">–</div>
     <div class="sub" id="sub"></div>
     <ul class="lines" id="rows"></ul>
     <div class="bar" id="bar"></div>
     <div class="legend" id="legend"></div>
+    <div class="slip" id="slip"></div>
+    <div class="slip" id="employer"></div>
+    <div id="yearEnd"></div>
+    <div class="actions"><button class="btn" type="button" id="share">Copy link to these results</button><button class="btn" type="button" id="print">Print or save as PDF</button></div>
   </section>
 </div>
 
+<div class="compare">
+  <section class="card" aria-labelledby="riseH">
+    <h2 id="riseH">Pay rise: what you'd really get</h2>
+    <p class="note">Same settings, new pay. Shows the change in take-home pay, not gross.</p>
+    <label class="flabel" for="raise">New pay <span id="raiseUnit">per year</span></label>
+    <div class="money"><b>$</b><input id="raise" type="number" inputmode="decimal" min="0" step="any"></div>
+    <div class="vs"><div><span>Take-home now</span><strong id="rNow">–</strong></div><div><span>Take-home after</span><strong id="rNew">–</strong></div></div>
+    <div class="delta" id="rDelta">–</div>
+    <p class="note" id="rNote" style="margin-top:8px"></p>
+  </section>
+  <section class="card" aria-labelledby="yearH">
+    <h2 id="yearH">2026-27 vs 2025-26</h2>
+    <p class="note">Tax bands, IETC and the student loan threshold didn't change. ACC went from 1.67% to 1.75%, and the KiwiSaver default from 3% to 3.5%.</p>
+    <div class="vs"><div><span>2025-26</span><strong id="yOld">–</strong></div><div><span>2026-27</span><strong id="yNew">–</strong></div></div>
+    <div class="delta" id="yDelta">–</div>
+    <p class="note" id="yNote" style="margin-top:8px"></p>
+  </section>
+</div>
+
+<details class="card" id="tableCard"><summary>Every pay period in one table</summary><div class="tablewrap" id="table"></div></details>
+
 <section class="product" id="planner">
   <div><h2>Plan where your pay goes</h2>
-  <p>The Payslip Lab budget spreadsheet starts from your take-home pay, splits it into bills, savings and spending, and tracks each month from April to March. Your employer also adds about <span id="emp">–</span> a year to your KiwiSaver.</p></div>
+  <p>The Payslip Lab budget spreadsheet starts from your take-home pay, splits it into bills, savings and spending, and tracks each month from April to March. Your employer also adds about <span id="empYr">–</span> a year to your KiwiSaver.</p></div>
   <a class="buy" href="https://buy.stripe.com/28EcN51oBa5Q0st4Gk2VG00">Get it for NZ$12<small>Excel and Google Sheets</small></a>
 </section>
 
 <div class="prose">
 <p><a href="https://xlen979-uoa.github.io/nz-pay-calculator/salaries/">Look up take-home pay for any salary or hourly rate</a></p>
 <h2>How it's worked out</h2>
-<p><strong>Income tax.</strong> Each slice of your income is taxed at its own rate: 10.5% up to $15,600, 17.5% up to $53,500, 30% up to $78,100, 33% up to $180,000 and 39% on anything above that.</p>
-<p><strong>ACC earners' levy.</strong> 1.75% of your earnings, stopping at $156,641. Nobody pays more than $2,741.22 a year.</p>
-<p><strong>KiwiSaver.</strong> The default rate went from 3% to 3.5% on 1 April 2026 and moves to 4% in April 2028. You can drop back to 3% for up to a year if you ask IRD. Your employer adds at least 3.5%, less employer contribution tax (ESCT).</p>
-<p><strong>Student loan.</strong> 12 cents of every dollar you earn above $24,128 a year.</p>
-<p><strong>IETC.</strong> Up to $520 a year off your tax if you earn between $24,000 and $70,000 and don't get Working for Families, a main benefit, NZ Super or a student allowance. It shrinks by 13 cents for each dollar over $66,000.</p>
-<h2>Good to know</h2>
-<p><strong>Will my payslip match exactly?</strong> Close, but not always to the dollar. Payroll works out PAYE one pay at a time, and small differences are sorted out at the end of the tax year.</p>
-<p><strong>What about a second job?</strong> Second jobs use flat secondary tax codes, so this calculator won't be right for them. It assumes one main job on tax code M (or M SL with a student loan).</p>
+<p><strong>Income tax.</strong> Each slice of your income is taxed at its own rate: 10.5% up to $15,600, 17.5% up to $53,500, 30% up to $78,100, 33% up to $180,000 and 39% on anything above that. These bands apply to both 2025-26 and 2026-27.</p>
+<p><strong>ACC earners' levy.</strong> 1.75% of your earnings in 2026-27, stopping at $156,641, so nobody pays more than $2,741.22 a year (2025-26: 1.67% up to $152,790). On a payslip it is included in the PAYE figure.</p>
+<p><strong>KiwiSaver.</strong> The default rate went from 3% to 3.5% on 1 April 2026 and moves to 4% in April 2028. You can stay on 3% for 3 to 12 months if you ask IRD, and your employer can match that. Your employer's share is taxed before it reaches your account: that's employer superannuation contribution tax (ESCT), from 10.5% to 39% depending on your pay plus their contribution.</p>
+<p><strong>Student loan.</strong> 12 cents of every dollar you earn above $24,128 a year ($464 a week). On a second job it's 12% of every dollar, because the threshold is already used by your main job.</p>
+<p><strong>IETC.</strong> Up to $520 a year ($10 a week) off your tax if you earn between $24,000 and $70,000 and don't get Working for Families, a main benefit, NZ Super or a student allowance. It shrinks by 13 cents for each dollar over $66,000.</p>
+
+<h2>Common questions</h2>
+<h3>What secondary tax code should I use?</h3>
+<p>Add up what you expect to earn from all your jobs this year, then use the code for that total. Put SL after it if you have a student loan (for example SH SL).</p>
+<table class="codes"><thead><tr><th>Total income from all jobs</th><th>Code</th><th>Tax rate</th><th>With ACC</th></tr></thead><tbody>
+<tr><td>Up to $15,600</td><td>SB</td><td>10.5%</td><td>12.25%</td></tr>
+<tr><td>$15,601 to $53,500</td><td>S</td><td>17.5%</td><td>19.25%</td></tr>
+<tr><td>$53,501 to $78,100</td><td>SH</td><td>30%</td><td>31.75%</td></tr>
+<tr><td>$78,101 to $180,000</td><td>ST</td><td>33%</td><td>34.75%</td></tr>
+<tr><td>Over $180,000</td><td>SA</td><td>39%</td><td>40.75%</td></tr></tbody></table>
+<h3>What's the difference between tax code M and ME?</h3>
+<p>Both are for your main job. ME gives you the independent earner tax credit through each pay, worth up to $10 a week, if you earn $24,000 to $70,000 and don't get Working for Families, a main benefit, NZ Super, a veteran's pension or a student allowance. If you're on M but qualify, you get the credit back at the end of the year instead.</p>
+<h3>How do I calculate PAYE for each pay?</h3>
+<p>Multiply one pay by the number of pays in a year (52, 26 or 12), work out the annual tax on that, divide it back, and add 1.75% ACC. $1,250 a week on code M gives $247.26, exactly what IRD's IR340 tables say. The "On your payslip" box above does this for you.</p>
+<h3>Why is so much tax taken from my second job?</h3>
+<p>Secondary codes take one flat rate from every dollar, with no cheaper lower bands. If your code matches your total income, the year usually comes out about right. Choose "Second job" above and the calculator shows whether you're heading for a refund or a bill.</p>
+<h3>Will my payslip match exactly?</h3>
+<p>Very close. Payroll works out PAYE one pay at a time, so if your pay changes from week to week the total can differ slightly, and IRD squares it up after 31 March.</p>
 </div>
 </main>
-<footer>Payslip Lab is an independent tool and isn't affiliated with Inland Revenue. Figures are estimates, not tax advice. Rates from IRD and ACC for the 2026-27 tax year. Check your own situation at <a href="https://www.ird.govt.nz/" rel="noopener">ird.govt.nz</a>.</footer>
+<footer>Payslip Lab is an independent tool and isn't affiliated with Inland Revenue. Figures are estimates, not tax advice. Rates from IRD's IR340 tax tables and IRD/ACC levy pages for 2025-26 and 2026-27. Check your own situation at <a href="https://www.ird.govt.nz/" rel="noopener">ird.govt.nz</a>.</footer>
+<script src="paye.js"></script>
 <script>
-const BANDS=[[15600,.105],[53500,.175],[78100,.30],[180000,.33],[Infinity,.39]];
-const ACC_RATE=.0175, ACC_MAX=156641, SL_RATE=.12, SL_THRESH=24128;
-const COLORS={"PAYE income tax":"#0e2540","ACC levy":"#5a7da3","KiwiSaver":"#ffcb3d","Student loan":"#e0794a","Take-home":"#0f7b52"};
-const $=id=>document.getElementById(id);
-const nzd=v=>v.toLocaleString("en-NZ",{style:"currency",currency:"NZD",maximumFractionDigits:0});
+(function(){
+const P=window.PAYE,$=id=>document.getElementById(id);
+const COLORS={"Income tax":"#0e2540","ACC levy":"#5a7da3","KiwiSaver":"#ffcb3d","Student loan":"#e0794a","Take-home":"#0f7b52"};
 const NAMES={52:"week",26:"fortnight",12:"month",1:"year"};
-let per=52;
-function tax(inc){let t=0,prev=0;for(const[top,r]of BANDS){if(inc>prev)t+=(Math.min(inc,top)-prev)*r;prev=top}return t}
-function ietc(inc){if(inc<24000||inc>70000)return 0;return Math.max(0,520-Math.max(0,inc-66000)*.13)}
-function esctRate(inc){return inc<=18720?.105:inc<=64200?.175:inc<=93720?.30:inc<=216000?.33:.39}
-function calc(){
-  const amt=+$("amount").value||0, p=$("period").value;
-  $("hoursBox").hidden=p!=="hour";
-  const gross=p==="hour"?amt*(+$("hours").value||0)*52:amt*+p;
-  const ksPct=+$("ks").value, ks=ksPct/100;
-  const credit=$("ietc").checked?ietc(gross):0;
-  const parts=[["PAYE income tax",tax(gross)-credit],["ACC levy",Math.min(gross,ACC_MAX)*ACC_RATE]];
-  if(ks)parts.push(["KiwiSaver",gross*ks]);
-  if($("sl").checked)parts.push(["Student loan",Math.max(0,gross-SL_THRESH)*SL_RATE]);
-  const net=gross-parts.reduce((s,[,v])=>s+v,0);
-  const rows=[["Gross pay",gross,""],["PAYE income tax",-tax(gross),"neg"]];
-  if(credit)rows.push(["IETC credit",credit,"pos"]);
-  rows.push(["ACC earners' levy",-parts[1][1],"neg"]);
-  if(ks)rows.push([`KiwiSaver ${ksPct}%`,-gross*ks,"neg"]);
-  if($("sl").checked)rows.push(["Student loan",-Math.max(0,gross-SL_THRESH)*SL_RATE,"neg"]);
-  $("rows").innerHTML=rows.map(([k,v,c])=>`<li class="${c}"><span>${k}</span><span>${nzd(v/per)}</span></li>`).join("");
-  $("headline").innerHTML=gross?`${nzd(net/per)}<small>a ${NAMES[per]}</small>`:"–";
-  $("sub").textContent=gross?`You keep ${Math.round(net/gross*100)}% of your pay. Your next dollar is taxed at ${(BANDS.find(([t])=>gross<=t)[1]*100).toFixed(1)}%.`:"";
-  const segs=[...parts,["Take-home",net]].filter(([,v])=>v>0);
-  $("bar").innerHTML=gross?segs.map(([k,v])=>`<i style="width:${v/gross*100}%;background:${COLORS[k]}"></i>`).join(""):"";
-  $("legend").innerHTML=gross?segs.map(([k])=>`<span><i style="background:${COLORS[k]}"></i>${k}</span>`).join(""):"";
-  const empGross=gross*(ksPct===3?.03:.035);
-  $("emp").textContent=ks?nzd(empGross*(1-esctRate(gross+empGross))):"$0 (you'd need to join)";
+const nzd=(v,c)=>(v<0?"−":"")+Math.abs(v).toLocaleString("en-NZ",{style:"currency",currency:"NZD",minimumFractionDigits:c?2:0,maximumFractionDigits:c?2:0});
+const pct=v=>(Math.round(v*10000)/100)+"%";
+let per=52,job="main",raiseTouched=false;
+
+function inputs(o){
+  const p=$("period").value, period=p==="hour"?"hour":+p;
+  const gross=P.annualGross(+$("amount").value||0,period,+$("hours").value||0,p==="hour"&&$("hol").checked);
+  return Object.assign({gross,job,ietc:$("ietc").checked,other:+$("other").value||0,code:$("code").value,ks:+$("ks").value,employer:+$("emp").value,sl:$("sl").checked,year:$("year").value},o||{});
 }
-document.querySelectorAll(".seg button").forEach(b=>b.addEventListener("click",()=>{per=+b.dataset.d;document.querySelectorAll(".seg button").forEach(x=>x.setAttribute("aria-pressed",x===b));calc()}));
-document.querySelectorAll("input,select").forEach(e=>e.addEventListener("input",calc));
-calc();
+function unitLabel(){const p=$("period").value;return p==="hour"?"per hour":$("period").selectedOptions[0].text}
+function toAnnual(v){const p=$("period").value;return P.annualGross(v,p==="hour"?"hour":+p,+$("hours").value||0,p==="hour"&&$("hol").checked)}
+
+function render(){
+  const p=$("period").value;
+  $("hourBox").hidden=p!=="hour";
+  $("mainBox").hidden=job!=="main";$("secBox").hidden=job!=="second";
+  const ksOn=+$("ks").value>0;$("empBox").style.visibility=ksOn?"visible":"hidden";
+  const o=inputs(),r=P.calc(o),g=r.gross,yr=o.year;
+  $("codeChip").textContent=r.code;
+  if(job==="second"){const auto=P.secondaryCode(o.other+g);$("codeHint").textContent=`Your total is ${nzd(o.other+g)}, so the right code is ${auto}${o.sl?" SL":""}.`+(o.code!=="auto"&&o.code!==auto?` You picked ${o.code}: see the tax-time estimate.`:"")}
+  const paye=r.tax-r.credit;
+  const rows=[[p==="hour"&&$("hol").checked?"Gross pay (incl. 8% holiday pay)":"Gross pay",g,""],[job==="second"?`Income tax (${r.code.split(" ")[0]} flat ${pct(r.rate)})`:"Income tax",-r.tax,"neg"]];
+  if(r.credit)rows.push(["IETC credit (code ME)",r.credit,"pos"]);
+  rows.push([`ACC earners' levy ${pct(P.YEARS[yr].acc)}`,-r.acc,"neg"]);
+  if(r.ks)rows.push([`KiwiSaver ${o.ks}%`,-r.ks,"neg"]);
+  if(o.sl)rows.push(["Student loan 12%",-r.sl,"neg"]);
+  $("rows").innerHTML=rows.map(([k,v,c])=>`<li class="${c}"><span>${k}</span><span>${nzd(v/per)}</span></li>`).join("");
+  $("headline").innerHTML=g?`${nzd(r.net/per)}<small>a ${NAMES[per]}</small>`:"–";
+  $("sub").textContent=g?(job==="second"?`Take-home from this job. You keep ${Math.round(r.net/g*100)}% of it.`:`You keep ${Math.round(r.net/g*100)}% of your pay. Your next dollar is taxed at ${pct(r.rate)}.`):"";
+  const parts=[["Income tax",paye],["ACC levy",r.acc],["KiwiSaver",r.ks],["Student loan",r.sl],["Take-home",r.net]].filter(([,v])=>v>0);
+  $("bar").innerHTML=g?parts.map(([k,v])=>`<i style="width:${v/g*100}%;background:${COLORS[k]}"></i>`).join(""):"";
+  $("legend").innerHTML=g?parts.map(([k])=>`<span><i style="background:${COLORS[k]}"></i>${k}</span>`).join(""):"";
+  // payslip, IR340 method
+  const n=per===1?12:per,pp=P.perPay(o,n);
+  $("slip").innerHTML=g?`<h3>On your ${NAMES[n]}ly payslip</h3><dl><dt>Gross</dt><dd>${nzd(pp.gross,1)}</dd><dt>PAYE (tax + ACC)</dt><dd>${nzd(pp.paye,1)}</dd>${o.sl?`<dt>Student loan</dt><dd>${nzd(pp.sl,1)}</dd>`:""}${o.ks?`<dt>KiwiSaver</dt><dd>${nzd(pp.ks,1)}</dd>`:""}</dl><p>Worked out the way IRD's IR340/IR341 tables do it: annualise one pay, apply the bands${job==="main"&&r.credit?" less the IETC":""}, divide back and add ACC, rounded down to the cent.${job==="main"?" Payroll uses one pay at a time, so the yearly total can differ by a few dollars.":""}</p>`:"";
+  const E=r.employer;
+  $("employer").hidden=!o.ks||!g;
+  $("employer").innerHTML=`<h3>Your employer adds to KiwiSaver</h3><dl><dt>Employer ${E.pct}%</dt><dd>${nzd(E.gross/per)}</dd><dt>Less ESCT at ${pct(E.esctRate)}</dt><dd>${nzd(-E.esct/per)}</dd><dt>Into your account</dt><dd>${nzd(E.net/per)}</dd></dl><p>${r.govt?`Plus a government contribution of about ${nzd(r.govt)} a year (25c per $1 you put in, up to $260.72; you need ${nzd(1042.86)} a year for the full amount).`:o.other+g>180000?"No government contribution: it stopped for incomes over $180,000 from 1 July 2025.":""} ESCT rate is based on pay plus employer contributions.</p>`;
+  $("empYr").textContent=o.ks?nzd(E.net):"$0 (you'd need to join)";
+  // second job year-end
+  if(r.yearEnd&&g){const y=r.yearEnd,d=y.diff;
+    $("yearEnd").innerHTML=Math.abs(d)<50?`<div class="flag good"><strong>At tax time: about right.</strong> Your two jobs together should leave you within ${nzd(50)} of what you owe.</div>`:
+    d>0?`<div class="flag good"><strong>At tax time: refund of about ${nzd(d)}.</strong> Both jobs together withhold ${nzd(y.withheld)} but you only owe ${nzd(y.owed)} on ${nzd(y.total)}.</div>`:
+    `<div class="flag warn"><strong>At tax time: bill of about ${nzd(-d)}.</strong> Both jobs together withhold ${nzd(y.withheld)} but you owe ${nzd(y.owed)} on ${nzd(y.total)}. Use code ${P.secondaryCode(y.total)} or ask IRD for a tailored tax code.</div>`}
+  else $("yearEnd").innerHTML="";
+  // pay rise
+  $("raiseUnit").textContent=unitLabel();
+  if(!raiseTouched){const a=+$("amount").value||0;$("raise").value=a?(p==="hour"?Math.round(a*1.05*2)/2:Math.round(a*1.05/(p==="1"?1000:10))*(p==="1"?1000:10)):""}
+  const r2=P.calc(inputs({gross:toAnnual(+$("raise").value||0)}));
+  $("rNow").textContent=nzd(r.net/52)+" /wk";$("rNew").textContent=nzd(r2.net/52)+" /wk";
+  const dn=r2.net-r.net,dg=r2.gross-r.gross;
+  $("rDelta").innerHTML=`${dn>=0?"+":""}${nzd(dn/52)}<small> a week</small>`;
+  $("rNote").textContent=dg?`${dn>=0?"+":""}${nzd(dn/26)} a fortnight, ${nzd(dn/12)} a month, ${nzd(dn)} a year. You keep ${Math.round(dn/dg*100)} cents of each extra dollar.`+(r2.code!==r.code?` Your tax code changes from ${r.code} to ${r2.code}.`:""):"";
+  // year compare
+  const oldKs=o.ks===3.5?3:o.ks,oldEmp=o.employer===3.5?3:o.employer;
+  const a=P.calc(inputs({year:"2025-26",ks:oldKs,employer:oldEmp})),b=P.calc(inputs({year:"2026-27"}));
+  $("yOld").textContent=nzd(a.net/52)+" /wk";$("yNew").textContent=nzd(b.net/52)+" /wk";
+  const dy=b.net-a.net;$("yDelta").innerHTML=`${dy>=0?"+":""}${nzd(dy/52)}<small> a week in 2026-27</small>`;
+  const eDiff=b.employer.net-a.employer.net;
+  $("yNote").textContent=g?`${o.ks===3.5?"Your KiwiSaver goes from 3% to 3.5%, so take-home dips but your account grows: ":""}${o.ks?`employer KiwiSaver ${eDiff>=0?"+":""}${nzd(eDiff/52)} a week after ESCT${o.ks===3.5?" if they pay the new 3.5% minimum":""}.`:"ACC levy is the only change for you."}`:"";
+  // full table
+  const T=[["Gross pay",g],["Income tax"+(r.credit?" less IETC":""),-paye],["ACC levy",-r.acc]];if(r.ks)T.push(["KiwiSaver",-r.ks]);if(o.sl)T.push(["Student loan",-r.sl]);T.push(["Take-home",r.net]);
+  $("table").innerHTML=`<table><thead><tr><th></th><th>Year</th><th>Month</th><th>Fortnight</th><th>Week</th>${p==="hour"?"<th>Hour</th>":""}</tr></thead><tbody>${T.map(([k,v],i)=>`<tr${i===T.length-1?' class="total"':""}><td>${k}</td>${[1,12,26,52].map(d=>`<td>${nzd(v/d,d>1)}</td>`).join("")}${p==="hour"?`<td>${nzd(v/52/(+$("hours").value||1),1)}</td>`:""}</tr>`).join("")}</tbody></table>`;
+  saveUrl();
+}
+
+// shareable URL
+const KEYS={a:"amount",p:"period",h:"hours",o:"other",c:"code",k:"ks",e:"emp",y:"year"},CHK={hp:"hol",ie:"ietc",sl:"sl"};
+const DEF={a:"65000",p:"1",h:"40",o:"50000",c:"auto",k:"3.5",e:"3.5",y:"2026-27",hp:"0",ie:"1",sl:"0",j:"main",d:"52"};
+function state(){const s={};for(const k in KEYS)s[k]=$(KEYS[k]).value;for(const k in CHK)s[k]=$(CHK[k]).checked?"1":"0";s.j=job;s.d=String(per);if(raiseTouched)s.r=$("raise").value;return s}
+function saveUrl(){const q=new URLSearchParams(),s=state();for(const k in s)if(s[k]!==DEF[k])q.set(k,s[k]);const u=location.pathname+(q.toString()?"?"+q:"");try{history.replaceState(null,"",u)}catch(e){}}
+function loadUrl(){const q=new URLSearchParams(location.search);
+  for(const k in KEYS)if(q.has(k)){const el=$(KEYS[k]),v=q.get(k);if(el.tagName!=="SELECT"||[...el.options].some(x=>x.value===v))el.value=v}
+  for(const k in CHK)if(q.has(k))$(CHK[k]).checked=q.get(k)==="1";
+  if(q.get("j")==="second")job="second";
+  if(["52","26","12","1"].includes(q.get("d")))per=+q.get("d");
+  if(q.has("r")){$("raise").value=q.get("r");raiseTouched=true}
+  pressed("job","v",job);pressed("per","d",String(per));}
+function pressed(id,attr,val){document.querySelectorAll(`#${id} button`).forEach(b=>b.setAttribute("aria-pressed",b.dataset[attr]===val))}
+
+document.querySelectorAll("#per button").forEach(b=>b.addEventListener("click",()=>{per=+b.dataset.d;pressed("per","d",b.dataset.d);render()}));
+document.querySelectorAll("#job button").forEach(b=>b.addEventListener("click",()=>{job=b.dataset.v;pressed("job","v",job);render()}));
+document.querySelectorAll(".fields input,.fields select").forEach(e=>e.addEventListener("input",render));
+$("period").addEventListener("change",()=>{raiseTouched=false});
+$("raise").addEventListener("input",()=>{raiseTouched=true;render()});
+$("share").addEventListener("click",()=>{const u=location.href,b=$("share");const done=()=>{b.textContent="Link copied";setTimeout(()=>b.textContent="Copy link to these results",1800)};
+  if(navigator.clipboard)navigator.clipboard.writeText(u).then(done,()=>prompt("Copy this link",u));else prompt("Copy this link",u)});
+$("print").addEventListener("click",()=>window.print());
+window.addEventListener("beforeprint",()=>$("tableCard").open=true);
+loadUrl();render();
+})();
 </script>
 </body>
 </html>

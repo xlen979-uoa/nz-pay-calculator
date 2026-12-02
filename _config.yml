@@ -1,0 +1,4 @@
+exclude:
+  - COMPETITORS.md
+  - tests
+  - gen.py
