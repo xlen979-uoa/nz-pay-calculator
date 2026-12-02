@@ -119,6 +119,7 @@ tr.total td{font-weight:800;border-bottom:0}
 footer{background:var(--bg);color:var(--grey);font-size:.85rem;padding:28px max(20px,calc(50% - 520px));margin-top:40px}
 ul{padding-left:1.1em}
 [hidden]{display:none!important}
+@media(max-width:640px){.top{height:auto;flex-wrap:wrap;row-gap:4px;padding-top:12px;padding-bottom:12px}.top .mark{flex-basis:100%}}
 @media(max-width:480px){.top{gap:16px}.top a{font-size:.85rem}.top .mark{font-size:1.05rem}.rhead .seg{margin-bottom:10px}.fields,.result{padding:22px 18px}.card{padding:20px 18px}.product{padding:24px 20px}.seg button{padding:7px 11px}}
 @media print{
   .top a:not(.mark),.hero p,.product,.prose,.actions,.cta,.noprint{display:none!important}
@@ -131,7 +132,7 @@ ul{padding-left:1.1em}
 </style>
 </head>
 <body>
-<header class="top"><a class="mark" href="https://xlen979-uoa.github.io/nz-pay-calculator/"><span>PL</span>Payslip Lab</a><a href="https://xlen979-uoa.github.io/nz-pay-calculator/salaries/">Salary tables</a><a href="#planner">Budget planner</a></header>
+<header class="top"><a class="mark" href="https://xlen979-uoa.github.io/nz-pay-calculator/"><span>PL</span>Payslip Lab</a><a href="https://xlen979-uoa.github.io/nz-pay-calculator/salaries/">Salary tables</a><a href="https://xlen979-uoa.github.io/nz-pay-calculator/minimum-wage-2027/">Minimum wage 2027</a><a href="#planner">Budget planner</a></header>
 <section class="hero">
   <h1>PAYE Calculator NZ 2026-27</h1>
   <p>Take-home pay after PAYE, ACC, KiwiSaver and student loan, for your main job or a second job on any tax code. Rates for 1 April 2026 to 31 March 2027, checked against IRD's tax tables.</p>
@@ -214,6 +215,7 @@ ul{padding-left:1.1em}
 
 <div class="prose">
 <p><a href="https://xlen979-uoa.github.io/nz-pay-calculator/salaries/">Look up take-home pay for any salary or hourly rate</a></p>
+<p>On the minimum wage? See <a href="https://xlen979-uoa.github.io/nz-pay-calculator/minimum-wage-2027/">the NZ minimum wage for 2027</a>: today's $23.95 rate after tax, past rates, and the new rate from 1 April 2027 as soon as it's announced.</p>
 <h2>How it's worked out</h2>
 <p><strong>Income tax.</strong> Each slice of your income is taxed at its own rate: 10.5% up to $15,600, 17.5% up to $53,500, 30% up to $78,100, 33% up to $180,000 and 39% on anything above that. These bands apply to both 2025-26 and 2026-27.</p>
 <p><strong>ACC earners' levy.</strong> 1.75% of your earnings in 2026-27, stopping at $156,641, so nobody pays more than $2,741.22 a year (2025-26: 1.67% up to $152,790). On a payslip it is included in the PAYE figure.</p>

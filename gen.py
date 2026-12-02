@@ -40,7 +40,7 @@ def table(rows):
 
 CSS = (ROOT / "index.html").read_text(encoding="utf-8").split("<style>")[1].split("</style>")[0]
 FONTS = '<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">'
-HEADER = f'<header class="top"><a class="mark" href="{BASE}"><span>PL</span>Payslip Lab</a><a href="{BASE}salaries/">Salary tables</a><a href="{BASE}#planner">Budget planner</a></header>'
+HEADER = f'<header class="top"><a class="mark" href="{BASE}"><span>PL</span>Payslip Lab</a><a href="{BASE}salaries/">Salary tables</a><a href="{BASE}minimum-wage-2027/">Minimum wage 2027</a><a href="{BASE}#planner">Budget planner</a></header>'
 FOOT = '<footer>Payslip Lab is independent and not affiliated with Inland Revenue. Estimates for one main job (tax code M), tax year 1 April 2026 to 31 March 2027. Not tax advice; check <a href="https://www.ird.govt.nz/">ird.govt.nz</a>.</footer>'
 
 
@@ -138,6 +138,7 @@ hl = "".join(f'<li><a href="{BASE}hourly/{f"{h:g}".replace(".", "-")}/">${h:.2f}
 <h1>Take-home pay for every NZ salary, 2026-27</h1>
 <h2>Annual salaries</h2><ul>{links}</ul><h2>Hourly rates (40 hours a week)</h2><ul>{hl}</ul></main>{FOOT}</body></html>""", encoding="utf-8")
 urls.append("salaries/")
+urls.append("minimum-wage-2027/")  # hand-written page; listed here so regenerating keeps it in the sitemap
 
 today = dt.date.today().isoformat()
 (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
